@@ -176,71 +176,8 @@ def iphone_line() -> str:
     return (f'<small class="iphone" data-l="he">נובה כעת בתקופת הרצה ופועלת רק על אנדרואיד! אנחנו יודעים. מבאס. יש לכם אייפון? לא שכחנו אתכם. <a href="{mail}" data-access-open>הצטרפו לרשימת ההמתנה</a> ונודיע לכם כשהאפליקציה תהיה זמינה!</small>'
             f'<small class="iphone" data-l="en">Nova is in a trial period and works only on Android for now! We know. Bummer. Have an iPhone? We haven&#39;t forgotten you. <a href="{mail}" data-access-open>Join the waiting list</a> and we&#39;ll tell you when the app is ready!</small>')
 
-# The hero conversation: questions across different documents, each answer with its source.
-CHAT = {
-    "he": [
-        ("עד מתי ביטוח הרכב בתוקף?", "עד <strong>14 במרץ 2027</strong>", "פוליסת ביטוח רכב · עמוד 1"),
-        ("כמה זמן מראש צריך להודיע לבעל הדירה שעוזבים?", "<strong>60 יום</strong> מראש, בכתב.", "חוזה שכירות · עמוד 4"),
-        ("כמה הופרש לפנסיה בתלוש של אוקטובר?", "<strong>₪1,240</strong> מהמעסיק ו־<strong>₪1,050</strong> מהשכר.", "תלוש שכר, אוקטובר · עמוד 1"),
-        ("האחריות על המקרר עדיין בתוקף?", "כן, עד <strong>3 ביוני 2027</strong>", "תעודת אחריות · עמוד 1"),
-        ("כמה עלתה הצעת המחיר של הקבלן?", "<strong>₪86,000</strong> כולל מע״מ, בשלושה תשלומים.", "הצעת מחיר לשיפוץ · עמוד 2"),
-        ("מתי פג הדרכון של נועה?", "ב־<strong>22 בינואר 2027</strong>", "דרכון · עמוד 1"),
-    ],
-    "en": [
-        ("When does my car insurance run out?", "On <strong>14 March 2027</strong>", "Car insurance policy · page 1"),
-        ("How much notice do we give the landlord before moving out?", "<strong>60 days</strong>, in writing.", "Lease agreement · page 4"),
-        ("How much went to my pension on the October pay slip?", "<strong>₪1,240</strong> from the employer and <strong>₪1,050</strong> from the salary.", "Pay slip, October · page 1"),
-        ("Is the fridge still under warranty?", "Yes, until <strong>3 June 2027</strong>", "Warranty certificate · page 1"),
-        ("How much was the contractor's quote?", "<strong>₪86,000</strong> including VAT, in three payments.", "Renovation quote · page 2"),
-        ("When does Noa's passport expire?", "On <strong>22 January 2027</strong>", "Passport · page 1"),
-    ],
-}
-
-CHAT_SCRIPT = """<script>
+DOCK_SCRIPT = """<script>
 (function () {
-  var CHAT = %s;
-  var chat = document.querySelector('[data-chat]');
-  var log = chat && chat.querySelector('[data-log]');
-  var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var lang = function () { return document.documentElement.getAttribute('data-lang') === 'en' ? 'en' : 'he'; };
-  var timers = [], i = 0, onScreen = true, playing = false;
-  function el(cls, htmlText) { var d = document.createElement('div'); d.className = cls; d.innerHTML = htmlText; return d; }
-  function answer(ex) { return el('bubble a', '<span>' + ex[1] + '</span><span class="source">' + ex[2] + '</span>'); }
-  function turn(ex, animate) {
-    var t = el('turn', ''); var q = el('bubble q', ex[0]); if (animate) q.classList.add('enter');
-    t.appendChild(q); if (!animate) t.appendChild(answer(ex)); return t;
-  }
-  function trim() { while (log.children.length > 3) log.removeChild(log.firstChild); }
-  function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
-  function stop() { timers.forEach(clearTimeout); timers = []; playing = false; }
-  function step() {
-    if (!onScreen || document.hidden) { playing = false; return; }
-    playing = true;
-    var list = CHAT[lang()], ex = list[i %% list.length]; i++;
-    var t = turn(ex, true); log.appendChild(t); trim();
-    later(function () {
-      var dots = el('typing enter', '<i></i><i></i><i></i>'); t.appendChild(dots);
-      later(function () { t.removeChild(dots); var a = answer(ex); a.classList.add('enter'); t.appendChild(a);
-        later(step, 3200); }, 1200);
-    }, 700);
-  }
-  function reset() {
-    if (!log) return;
-    stop(); log.innerHTML = ''; i = 0;
-    var list = CHAT[lang()];
-    log.appendChild(turn(list[0], false)); i = 1;
-    if (still) { log.appendChild(turn(list[1], false)); return; }
-    later(step, 2400);
-  }
-  if (log) {
-    reset();
-    document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('[data-set-lang]')) setTimeout(reset, 0); });
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (es) { onScreen = es[0].isIntersecting; if (onScreen && !playing && !still) { stop(); later(step, 600); } }).observe(chat);
-    }
-    document.addEventListener('visibilitychange', function () { if (!document.hidden && !playing && !still) { stop(); later(step, 600); } });
-  }
-
   // The dock: visible between the hero and the final call to action.
   var dock = document.querySelector('[data-dock]'), hero = document.getElementById('top'), fin = document.getElementById('join');
   if (dock && hero && fin && 'IntersectionObserver' in window) {
@@ -252,19 +189,32 @@ CHAT_SCRIPT = """<script>
 })();
 </script>"""
 
+# The home page has its own stylesheet (story.css). It borrows three parts of style.css: the colours, the language rule, and
+# everything from the cookie notice to the iPhone form.
+def story_css() -> str:
+    css = (SRC / "style.css").read_text(encoding="utf-8")
+    def part(a: str, b: str) -> str:
+        i = css.index(a); return css[i:css.index(b, i)]
+    return (part(":root {", "* { box-sizing") + part("html:not([data-lang", "header.top {")
+            + part("/* The cookie notice", "/* End of the shared parts") + (SRC / "story.css").read_text(encoding="utf-8"))
+
+def css_for(name: str) -> str:
+    return story_css() if name == "index" else (SRC / "style.css").read_text(encoding="utf-8")
+
 def fill(body: str, uid: str) -> str:
     contact = html.escape(CONTACT) if CONTACT else '<span class="fill">[contact email]</span>'
     operator = html.escape(OPERATOR) if OPERATOR else '<span class="fill">[operator name]</span>'
     out = (body.replace("{{SKY}}", sky()).replace("{{BADGE_SMALL}}", badge(uid + "s")).replace("{{BADGE}}", badge(uid))
                .replace("{{CTA_BUTTONS_SMALL}}", cta(small=True)).replace("{{CTA_BUTTONS}}", cta()).replace("{{IPHONE_LINE}}", iphone_line())
-               .replace("{{CHAT_SCRIPT}}", CHAT_SCRIPT % json.dumps(CHAT, ensure_ascii=False))
+               .replace("{{DOCK_SCRIPT}}", DOCK_SCRIPT).replace("{{PLAY}}", html.escape(PLAY))
                .replace("{{ACCESS_POLICY_HE}}", ACCESS_POLICY["he"]).replace("{{ACCESS_POLICY_EN}}", ACCESS_POLICY["en"])
                .replace("{{CONTACT_RAW}}", html.escape(CONTACT) if CONTACT else "contact@hi-nova.com")
                .replace("{{CONTACT}}", f'<a href="mailto:{html.escape(CONTACT)}">{contact}</a>' if CONTACT else contact)
                .replace("{{OPERATOR}}", operator)
                .replace("{{COOKIE_LINK}}", ' · <a href="#" data-consent-open><span data-l="he">הגדרות עוגיות</span><span data-l="en">Cookie settings</span></a>' if GA_ID else '')
                .replace("{{SITE_POLICY_HE}}", SITE_POLICY["he"] if GA_ID else '')
-               .replace("{{SITE_POLICY_EN}}", SITE_POLICY["en"] if GA_ID else ''))
+               .replace("{{SITE_POLICY_EN}}", SITE_POLICY["en"] if GA_ID else '')
+               .replace("{{STORY_SCRIPT}}", "<script>\n" + (SRC / "story.js").read_text(encoding="utf-8") + "</script>"))
     for name, svg in ICONS.items():
         out = out.replace("{{ICON_" + name + "}}", svg)
     assert "{{" not in out, out[out.index("{{"):out.index("{{") + 40]
@@ -275,6 +225,8 @@ SITE = "https://hi-nova.com"
 PAGES = {
     "index": {"title": "Nova נובה · העוזרת האישית שלך לניירת", "path": "/",
               "desc": "מצלמים מסמך, ונובה מזכירה לכם לפני שצריך לחדש ועונה על שאלות עם מקור. Snap a document: Nova reminds you before it's due and answers with sources."},
+    "about": {"title": "עוד על נובה · More about Nova", "path": "/about.html",
+              "desc": "מה נובה עושה, איך היא שומרת על המסמכים שלכם ומי מפעיל אותה. What Nova does, how she protects your documents and who runs her."},
     "privacy": {"title": "Nova Privacy Policy", "path": "/privacy.html", "desc": "מדיניות הפרטיות של נובה. Nova's privacy policy."},
     "404": {"title": "Nova נובה", "path": "/", "desc": "נובה, העוזרת האישית שלך לניירת. Nova, your personal paperwork assistant."},
 }
@@ -324,13 +276,15 @@ CONSENT = """<div class="consent" data-consent hidden role="dialog" aria-live="p
   function set(open) { box.hidden = !open; document.documentElement.classList.toggle('consent-open', open); }
   // Not over the first screen: after the visitor scrolls past the hero, or after 8 seconds.
   if (!saved) {
-    var hero = document.querySelector('.hero'), timer = setTimeout(show, 8000);
+    var hero = document.querySelector('.hero'), timer = setTimeout(show, 8000), shown = false;
     function show() {
+      if (shown) return; shown = true;
       clearTimeout(timer); window.removeEventListener('scroll', onScroll);
       if (!saved) { set(true); if (window.novaCount) novaCount('consent_shown'); }
     }
     function onScroll() { if (!hero || hero.getBoundingClientRect().bottom < 0) show(); }
     window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('nova-scene', show, { once: true });  // story.js: the visitor moved to another scene
   }
   document.addEventListener('click', function (e) {
     var t = e.target.closest ? e.target : null; if (!t) return;
@@ -470,27 +424,30 @@ def access_dialog() -> str:
 
 def head(name: str, css: str, favicon_href: str) -> str:
     p = PAGES[name]
-    return (f'<title>{p["title"]}</title>'
+    # The home page's first picture is what people wait for: ask for it before anything else.
+    first = ('<meta name="theme-color" content="#0E0D12">'
+             '<link rel="preload" as="image" type="image/webp" href="img/storm-p.webp" media="(max-width:820px)" fetchpriority="high">'
+             '<link rel="preload" as="image" type="image/webp" href="img/storm-w.webp" media="(min-width:821px)" fetchpriority="high">') if name == "index" else ""
+    return (f'<title>{p["title"]}</title>{first}'
             '<meta name="claude:viewport-fit-sides" content="cover">'
             f'<meta name="description" content="{html.escape(p["desc"])}">{social_meta(name)}'
             f'<link rel="icon" href="{favicon_href}" type="image/svg+xml">'
             f'{FONTS}<style>{css}</style>{LANG_SCRIPT}{UTM_SCRIPT}{COUNTER_SCRIPT}')
 
-def standalone(name: str, css: str, favicon_href: str, analytics: bool = True) -> str:
+def standalone(name: str, favicon_href: str, analytics: bool = True) -> str:
     body = fill((SRC / f"{name}.body.html").read_text(), name)
     if "data-access-open" in body:
         body += access_dialog()
     on = analytics and bool(GA_ID)
     return ('<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">'
-            f'{analytics_head() if on else ""}{head(name, css, favicon_href)}</head><body>{body}{CONSENT if on else ""}</body></html>\n')
+            f'{analytics_head() if on else ""}{head(name, css_for(name), favicon_href)}</head><body>{body}{CONSENT if on else ""}</body></html>\n')
 
 def main() -> None:
-    css = (SRC / "style.css").read_text()
     site, preview = ROOT / "docs", ROOT / "preview"
     site.mkdir(exist_ok=True); preview.mkdir(exist_ok=True)
     for name in PAGES:
-        (site / f"{name}.html").write_text(standalone(name, css, "/favicon.svg" if name == "404" else "favicon.svg"))
+        (site / f"{name}.html").write_text(standalone(name, "/favicon.svg" if name == "404" else "favicon.svg"))
     # Android trusts that hi-nova.com and the app belong together: invite links open the app, and passkeys work.
     wk = site / ".well-known"; wk.mkdir(exist_ok=True)
     (wk / "assetlinks.json").write_text(json.dumps([{
@@ -506,18 +463,19 @@ def main() -> None:
             f.unlink()
         for f in (SRC / "img").iterdir():
             (d / f.name).write_bytes(f.read_bytes())
-    # For search engines: everything may be crawled; the sitemap lists the two pages.
+    # For search engines: everything may be crawled; the sitemap lists the three pages.
     (site / "robots.txt").write_text("User-agent: *\nAllow: /\n\nSitemap: https://hi-nova.com/sitemap.xml\n")
     (site / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        '  <url><loc>https://hi-nova.com/</loc></url>\n  <url><loc>https://hi-nova.com/privacy.html</loc></url>\n</urlset>\n')
+        '  <url><loc>https://hi-nova.com/</loc></url>\n  <url><loc>https://hi-nova.com/about.html</loc></url>\n  <url><loc>https://hi-nova.com/privacy.html</loc></url>\n</urlset>\n')
     (site / ".nojekyll").write_text("")          # GitHub Pages: serve /.well-known as is
     (site / "CNAME").write_text("hi-nova.com\n")
     # The preview: the landing page as the Artifact's page (no document shell), the policy as a full page beside it.
     favicon_data = "data:image/svg+xml," + FAVICON.replace("#", "%23").replace('"', "'")
     body = fill((SRC / "index.body.html").read_text(), "index") + access_dialog()
-    (preview / "index.html").write_text(head("index", css, favicon_data) + body + "\n")
-    (preview / "privacy.html").write_text(standalone("privacy", css, favicon_data, analytics=False))
+    (preview / "index.html").write_text(head("index", css_for("index"), favicon_data) + body + "\n")
+    for name in ("about", "privacy"):
+        (preview / f"{name}.html").write_text(standalone(name, favicon_data, analytics=False))
     print("built", sorted(str(p.relative_to(ROOT)) for p in site.iterdir()), sorted(str(p.relative_to(ROOT)) for p in preview.iterdir()))
 
 main()

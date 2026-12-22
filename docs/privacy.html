@@ -363,7 +363,7 @@ footer.bottom { padding-bottom: 96px; }
   .access-body { padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
 }
 
-.action .fine { text-align: start; }
+/* End of the shared parts (build.py: story_css takes them from the cookie notice down to here). */
 </style><script>
 (function () {
   var root = document.documentElement;
@@ -648,13 +648,15 @@ footer.bottom { padding-bottom: 96px; }
   function set(open) { box.hidden = !open; document.documentElement.classList.toggle('consent-open', open); }
   // Not over the first screen: after the visitor scrolls past the hero, or after 8 seconds.
   if (!saved) {
-    var hero = document.querySelector('.hero'), timer = setTimeout(show, 8000);
+    var hero = document.querySelector('.hero'), timer = setTimeout(show, 8000), shown = false;
     function show() {
+      if (shown) return; shown = true;
       clearTimeout(timer); window.removeEventListener('scroll', onScroll);
       if (!saved) { set(true); if (window.novaCount) novaCount('consent_shown'); }
     }
     function onScroll() { if (!hero || hero.getBoundingClientRect().bottom < 0) show(); }
     window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('nova-scene', show, { once: true });  // story.js: the visitor moved to another scene
   }
   document.addEventListener('click', function (e) {
     var t = e.target.closest ? e.target : null; if (!t) return;

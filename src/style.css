@@ -363,4 +363,4 @@ footer.bottom { padding-bottom: 96px; }
   .access-body { padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
 }
 
-.action .fine { text-align: start; }
+/* End of the shared parts (build.py: story_css takes them from the cookie notice down to here). */
