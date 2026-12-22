@@ -220,7 +220,19 @@ section.block > .sub, .split .sub { margin-top: 12px; color: var(--muted); max-w
 /* Why we created Nova: a short story above the four trust cards. */
 .story { margin-top: 18px; max-width: 42em; font-size: 1.12rem; line-height: 1.7; }
 .story p { margin: 0 0 14px; }
-.who-head { margin-top: 40px; font-size: 1.3rem; }
+/* The story's last line, with a wink: Nova's hexagon shuts one eye now and then (always shut with reduced motion). */
+.punch { margin: 34px 0 0; max-width: 21em; font-family: var(--heading); font-weight: 500; font-size: clamp(1.6rem, 3.6vw, 2.5rem); line-height: 1.25; text-wrap: balance; }
+.punch em { display: block; font-style: normal; color: var(--pink); }
+.punch .nb { white-space: nowrap; }
+.wink { width: 1.15em; height: 1.15em; margin-inline-start: 0.3em; vertical-align: -0.24em; transform: rotate(-8deg); }
+.wink-open { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .wink-open { animation: wink-open 4s steps(1) infinite; }
+  .wink-shut { animation: wink-shut 4s steps(1) infinite; }
+}
+@keyframes wink-open { 0%, 100% { opacity: 1; } 55% { opacity: 0; } 75% { opacity: 1; } }
+@keyframes wink-shut { 0%, 100% { opacity: 0; } 55% { opacity: 1; } 75% { opacity: 0; } }
+.who-head { margin-top: 56px; font-size: 1.3rem; }
 .who-head + .who-head + .cards { margin-top: 20px; }
 .cta small.iphone { max-width: 36em; line-height: 1.6; }
 .final .cta small.iphone { margin-inline: auto; }
