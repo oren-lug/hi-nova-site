@@ -16,8 +16,9 @@ SIGNING_CERTS = ["75:89:65:B2:6A:42:CF:59:F4:B9:E7:99:EB:9B:54:D6:38:2F:83:24:17
                  "76:25:0F:71:86:C4:5E:DC:B5:D9:67:B7:C6:93:78:D0:22:20:F1:7D:FC:E8:A9:D9:CB:9A:CA:D9:4D:74:9D:BA"]
 # Google Analytics 4 (owner, 2026-11-15). Empty: no analytics anywhere, and the policy says nothing about it.
 GA_ID = os.environ.get("NOVA_GA_ID", "G-7MWNCDS4FL")  # property hi-nova.com, web stream (owner, 2026-11-15)
-WHATSAPP = os.environ.get("NOVA_WHATSAPP", "https://chat.whatsapp.com/GicdUQKgHyyL1c5hftEtMw")  # the testers' WhatsApp group (owner, 2026-11-14)
-# Nova's API: the request-access form posts to {API}/access-requests (owner, 2026-11-15).
+# Nova on Google Play (public launch, 2026-12). The page must answer before this goes live: until then it is a 404.
+PLAY = os.environ.get("NOVA_PLAY", "https://play.google.com/store/apps/details?id=com.hinova.app")
+# Nova's API: the iPhone waiting-list form posts to {API}/access-requests (owner, 2026-11-15).
 API = os.environ.get("NOVA_API", "https://novaapi-production-ebd4.up.railway.app")
 
 HEX = "M42.21 16.5Q50 12 57.79 16.5L75.11 26.5Q82.91 31 82.91 40L82.91 60Q82.91 69 75.11 73.5L57.79 83.5Q50 88 42.21 83.5L24.89 73.5Q17.09 69 17.09 60L17.09 40Q17.09 31 24.89 26.5Z"
@@ -104,10 +105,15 @@ COUNTER_SCRIPT = """<script>
   var key = 'nova-landed:' + location.pathname, seen = false;
   try { seen = sessionStorage.getItem(key) === '1'; sessionStorage.setItem(key, '1'); } catch (e) {}
   if (!seen) window.novaCount('landing');
-  document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[href*="chat.whatsapp.com"]');
-    if (a) window.novaCount('whatsapp_click');
-  });
+  // The campaign tags travel on to Google Play as its install referrer, so Play Console shows which post brought an install.
+  var links = function () {
+    var u = window.novaUtm || {}, r = 'utm_source=' + encodeURIComponent(u.utm_source || 'hi-nova.com') +
+      '&utm_medium=' + encodeURIComponent(u.utm_medium || 'site') + (u.utm_campaign ? '&utm_campaign=' + encodeURIComponent(u.utm_campaign) : '');
+    [].forEach.call(document.querySelectorAll('a[data-play]'), function (a) {
+      a.href = a.href.split('&referrer=')[0] + '&referrer=' + encodeURIComponent(r);
+    });
+  };
+  document.addEventListener('DOMContentLoaded', links);
 })();
 </script>""" % json.dumps(API)
 
@@ -152,27 +158,23 @@ ICONS = {
     # A briefcase and a shield (new).
     "briefcase": icon('<rect x="3.5" y="7.5" width="17" height="12" rx="2.2"/><path d="M9 7.5V6a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 6v1.5M3.5 12.5h17M12 11.5v2"/>'),
     "shield": icon('<path d="M12 3.5l7 2.6v5.2c0 4.4-2.9 7.7-7 9.2-4.1-1.5-7-4.8-7-9.2V6.1z"/><path d="M9 12.2l2.2 2.2 4-4"/>'),
-    # Two bubbles (a group chat) and an envelope (new).
-    "group": icon('<path d="M3.5 6.5A2 2 0 0 1 5.5 4.5h8a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H9l-3.5 3v-3h0a2 2 0 0 1-2-2z"/><path d="M15.5 9h3a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2v3l-3.5-3h-4a2 2 0 0 1-2-1.6"/>'),
+    # An arrow into a tray, a bin and an envelope (new).
+    "download": icon('<path d="M12 4v10.5M7.5 10.5L12 15l4.5-4.5"/><path d="M4.5 16v2A2.5 2.5 0 0 0 7 20.5h10a2.5 2.5 0 0 0 2.5-2.5v-2"/>'),
+    "trash": icon('<path d="M4.5 6.5h15M9.5 6.5V5A1.5 1.5 0 0 1 11 3.5h2A1.5 1.5 0 0 1 14.5 5v1.5"/><path d="M6.5 6.5l.8 12A2 2 0 0 0 9.3 20.5h5.4a2 2 0 0 0 2-2l.8-12M10 10.5v6M14 10.5v6"/>'),
     "mail": icon('<rect x="3.5" y="5.5" width="17" height="13" rx="2.2"/><path d="M4 7l8 6 8-6"/>'),
 }
 
-# One primary call everywhere: request access (Stacy, 2026-11-18). A WhatsApp join leaves no Gmail address, so it
-# can't become a Play tester: the group is offered after a request is sent, and as a quiet line in the final section.
+# One primary call everywhere: Nova on Google Play. The iPhone line under it opens the waiting list.
 def cta(small: bool = False) -> str:
     sm = " sm" if small else ""
-    subject = "%D7%91%D7%A7%D7%A9%D7%94%20%D7%9C%D7%A0%D7%A1%D7%95%D7%AA%20%D7%90%D7%AA%20%D7%A0%D7%95%D7%91%D7%94"  # "בקשה לנסות את נובה"
-    mail = f"mailto:{html.escape(CONTACT) if CONTACT else 'contact@hi-nova.com'}?subject={subject}"
-    # Opens the request-access form; the email link is the fallback without script.
-    return (f'<a class="btn{sm}" href="{mail}" data-access-open>{ICONS["mail"]}'
-            '<span data-l="he">לבקש גישה לנובה</span><span data-l="en">Request access</span></a>')
+    return (f'<a class="btn{sm}" href="{html.escape(PLAY)}" target="_blank" rel="noopener" data-play>{ICONS["download"]}'
+            '<span data-l="he">להורדה מ-Google&nbsp;Play</span><span data-l="en">Get it on Google&nbsp;Play</span></a>')
 
-def whatsapp_line() -> str:
-    if not WHATSAPP:
-        return ''
-    wa = html.escape(WHATSAPP)
-    return (f'<small data-l="he">כבר נרשמת? <a href="{wa}" target="_blank" rel="noopener">לקבוצת הבודקים בווטסאפ</a></small>'
-            f'<small data-l="en">Already signed up? <a href="{wa}" target="_blank" rel="noopener">Join the testers\' WhatsApp group</a></small>')
+def iphone_line() -> str:
+    subject = "Nova%20iPhone"  # the email link is the fallback without script
+    mail = f"mailto:{html.escape(CONTACT) if CONTACT else 'contact@hi-nova.com'}?subject={subject}"
+    return (f'<small data-l="he">יש לכם iPhone? <a href="{mail}" data-access-open>הצטרפו לרשימת ההמתנה</a></small>'
+            f'<small data-l="en">On iPhone? <a href="{mail}" data-access-open>Join the waiting list</a></small>')
 
 # The hero conversation: questions across different documents, each answer with its source.
 CHAT = {
@@ -254,7 +256,7 @@ def fill(body: str, uid: str) -> str:
     contact = html.escape(CONTACT) if CONTACT else '<span class="fill">[contact email]</span>'
     operator = html.escape(OPERATOR) if OPERATOR else '<span class="fill">[operator name]</span>'
     out = (body.replace("{{SKY}}", sky()).replace("{{BADGE_SMALL}}", badge(uid + "s")).replace("{{BADGE}}", badge(uid))
-               .replace("{{CTA_BUTTONS_SMALL}}", cta(small=True)).replace("{{CTA_BUTTONS}}", cta()).replace("{{WHATSAPP_LINE}}", whatsapp_line())
+               .replace("{{CTA_BUTTONS_SMALL}}", cta(small=True)).replace("{{CTA_BUTTONS}}", cta()).replace("{{IPHONE_LINE}}", iphone_line())
                .replace("{{CHAT_SCRIPT}}", CHAT_SCRIPT % json.dumps(CHAT, ensure_ascii=False))
                .replace("{{ACCESS_POLICY_HE}}", ACCESS_POLICY["he"]).replace("{{ACCESS_POLICY_EN}}", ACCESS_POLICY["en"])
                .replace("{{CONTACT_RAW}}", html.escape(CONTACT) if CONTACT else "contact@hi-nova.com")
@@ -272,7 +274,7 @@ SITE = "https://hi-nova.com"
 # "path" is the page's public address; link previews (LinkedIn, WhatsApp, Facebook, X) read the og:/twitter: tags.
 PAGES = {
     "index": {"title": "Nova נובה · העוזרת האישית שלך לניירת", "path": "/",
-              "desc": "שואלים את נובה על המסמכים שלכם ומקבלים תשובה עם מקור. Ask Nova about your documents and get answers with sources."},
+              "desc": "מצלמים מסמך, ונובה מזכירה לכם לפני שצריך לחדש ועונה על שאלות עם מקור. Snap a document: Nova reminds you before it's due and answers with sources."},
     "privacy": {"title": "Nova Privacy Policy", "path": "/privacy.html", "desc": "מדיניות הפרטיות של נובה. Nova's privacy policy."},
     "404": {"title": "Nova נובה", "path": "/", "desc": "נובה, העוזרת האישית שלך לניירת. Nova, your personal paperwork assistant."},
 }
@@ -343,8 +345,8 @@ CONSENT = """<div class="consent" data-consent hidden role="dialog" aria-live="p
     if (t.closest('[data-consent-open]')) { e.preventDefault(); set(true); return; }
     if (!window.gtag) return;
     var a = t.closest('a');
-    // request_access is sent by the form when a request is saved (ACCESS below), not on a click.
-    if (a && /chat\\.whatsapp\\.com/.test(a.href)) gtag('event', 'join_whatsapp', { link_location: a.closest('[id]') ? a.closest('[id]').id : 'page' });
+    // iphone_waitlist is sent by the form when a place is saved (ACCESS below), not on a click.
+    if (a && a.hasAttribute('data-play')) gtag('event', 'play_click', { link_location: a.closest('[id]') ? a.closest('[id]').id : 'page' });
     var lang = t.closest('[data-set-lang]');
     if (lang) gtag('event', 'switch_language', { language: lang.getAttribute('data-set-lang') });
   });
@@ -353,22 +355,24 @@ CONSENT = """<div class="consent" data-consent hidden role="dialog" aria-live="p
 
 SITE_POLICY = {
     "he": """<h2 id="site">האתר hi-nova.com</h2>
-      <p>באתר אנחנו משתמשים ב-Google Analytics כדי לספור ביקורים ולהבין אילו חלקים בו עוזרים, למשל כמה אנשים מבקשים להצטרף לבדיקה. Google Analytics שומר עוגיות רק אם אישרת זאת בהודעה שמופיעה באתר; אחרת הוא מקבל רק אותות בסיסיים בלי עוגיות. המידע הזה לא קשור לחשבון בנובה ולא למסמכים, ולא משמש לפרסום. אפשר לשנות את הבחירה בכל רגע דרך "הגדרות עוגיות" בתחתית האתר.</p>
-      <p>בנוסף, השרת של נובה סופר ביקורים ולחיצות באתר בלי עוגיות ובלי לשמור כתובת IP או מזהה: רק התאריך, העמוד, השפה, אם הגעתם מטלפון, ומאיזה קישור או אתר הגעתם.</p>""",
+      <p>באתר אנחנו משתמשים ב-Google Analytics כדי לספור ביקורים ולהבין אילו חלקים בו עוזרים, למשל כמה אנשים ממשיכים ל-Google Play. Google Analytics שומר עוגיות רק אם אישרת זאת בהודעה שמופיעה באתר; אחרת הוא מקבל רק אותות בסיסיים בלי עוגיות. המידע הזה לא קשור לחשבון בנובה ולא למסמכים, ולא משמש לפרסום. אפשר לשנות את הבחירה בכל רגע דרך "הגדרות עוגיות" בתחתית האתר.</p>
+      <p>בנוסף, השרת של נובה סופר ביקורים ולחיצות באתר בלי עוגיות ובלי לשמור כתובת IP או מזהה: רק התאריך, העמוד, השפה, אם הגעתם מטלפון, ומאיזה קישור או אתר הגעתם. כשממשיכים מהאתר ל-Google Play, שם הקמפיין שבקישור עובר איתכם, כדי שנדע איזה פרסום הביא התקנות.</p>""",
     "en": """<h2 id="site-en">The hi-nova.com website</h2>
-      <p>On the website we use Google Analytics to count visits and understand which parts help, for example how many people ask to join the test. Google Analytics sets cookies only if you accept them in the notice on the site; otherwise it receives only basic, cookieless signals. This is not linked to your Nova account or documents, and it is not used for advertising. You can change your choice at any time with "Cookie settings" at the bottom of the site.</p>
-      <p>Nova's server also counts visits and clicks on the site without cookies and without storing your IP address or any identifier: only the date, the page, the language, whether you came from a phone, and which link or site brought you.</p>""",
+      <p>On the website we use Google Analytics to count visits and understand which parts help, for example how many people go on to Google Play. Google Analytics sets cookies only if you accept them in the notice on the site; otherwise it receives only basic, cookieless signals. This is not linked to your Nova account or documents, and it is not used for advertising. You can change your choice at any time with "Cookie settings" at the bottom of the site.</p>
+      <p>Nova's server also counts visits and clicks on the site without cookies and without storing your IP address or any identifier: only the date, the page, the language, whether you came from a phone, and which link or site brought you. When you go on from the site to Google Play, the campaign name in the link goes along, so we know which post brought installs.</p>""",
 }
 
 ACCESS_POLICY = {
-    "he": """<h2 id="access">טופס בקשת הגישה</h2>
-      <p>כדי לבקש להצטרף לבדיקה, אתם ממלאים באתר שם, כתובת Gmail (חשבון ה-Google שבטלפון), סוג הטלפון, מי אתם (למשל אדם פרטי או עורכי דין) ואיך שמעתם על נובה. אנחנו משתמשים בפרטים רק כדי לצרף אתכם לבדיקה דרך Google Play (נוסיף את הכתובת לרשימת הבודקים שם), לחזור אליכם במייל, ולדעת מאיפה מגיעים אלינו. הפרטים נשמרים במסד הנתונים של נובה (Supabase) ונשלחים לתיבת הדואר שלנו (Resend). הם לא נמכרים ולא משמשים לפרסום. נשמור אותם עד סוף תקופת הבדיקה, או עד שתבקשו למחוק אותם: {{CONTACT}}.</p>""",
-    "en": """<h2 id="access-en">The request-access form</h2>
-      <p>To ask to join the test, you fill in your name, your Gmail address (the Google account on your phone), your type of phone, who you are (for example a private person or a lawyer) and how you heard about Nova. We use these details only to add you to the test through Google Play (we add the address to its list of testers), to get back to you by email, and to learn how people find us. They are stored in Nova's database (Supabase) and emailed to our inbox (Resend). They are never sold or used for advertising. We keep them until the test ends, or until you ask us to delete them: {{CONTACT}}.</p>""",
+    "he": """<h2 id="access">רשימת ההמתנה ל-iPhone</h2>
+      <p>כדי להצטרף לרשימת ההמתנה, אתם ממלאים באתר שם, כתובת אימייל, מי אתם (למשל אדם פרטי או עורכי דין) ואיך שמעתם על נובה. אנחנו משתמשים בפרטים רק כדי לעדכן אתכם כשנובה תגיע ל-iPhone, ולדעת מאיפה מגיעים אלינו. הפרטים נשמרים במסד הנתונים של נובה (Supabase) ונשלחים לתיבת הדואר שלנו (Resend). הם לא נמכרים ולא משמשים לפרסום. נשמור אותם עד שנעדכן אתכם, או עד שתבקשו למחוק אותם: {{CONTACT}}.</p>
+      <p>ביקשתם בעבר להצטרף לבדיקה? הפרטים מהטופס ההוא נשמרים רק עד סוף תקופת הבדיקה.</p>""",
+    "en": """<h2 id="access-en">The iPhone waiting list</h2>
+      <p>To join the waiting list, you fill in your name, your email address, who you are (for example a private person or a lawyer) and how you heard about Nova. We use these details only to tell you when Nova comes to iPhone, and to learn how people find us. They are stored in Nova's database (Supabase) and emailed to our inbox (Resend). They are never sold or used for advertising. We keep them until we've told you, or until you ask us to delete them: {{CONTACT}}.</p>
+      <p>Asked to join the test in the past? The details from that form are kept only until the testing period ends.</p>""",
 }
 
-# The request-access form (owner, 2026-11-15): a dialog opened by every "request access" button. It posts to Nova's
-# API, which saves the request and emails it to Nova. Without <dialog> support or script, the button stays an email link.
+# The iPhone waiting list (the request-access form of the testing period): a dialog opened by the iPhone line. It posts to
+# Nova's API as an iPhone request, which is saved and emailed to Nova. Without <dialog> or script, the line stays an email link.
 def chip(name: str, value: str, he: str, en: str, required: bool = False) -> str:
     req = " required" if required else ""
     label = f'<span data-l="he">{he}</span><span data-l="en">{en}</span>' if he != en else he
@@ -379,21 +383,16 @@ def access_dialog() -> str:
              ("architect", "אדריכל/ית", "Architect"), ("landlord", "משכיר/ה דירה", "Landlord"), ("other", "אחר", "Other")]
     sources = [("linkedin", "LinkedIn", "LinkedIn"), ("facebook", "Facebook", "Facebook"), ("instagram", "Instagram", "Instagram"),
                ("friend", "חבר/ה", "A friend"), ("other", "אחר", "Other")]
-    wa = html.escape(WHATSAPP) if WHATSAPP else "#join"
     return f"""<dialog class="access" id="access-dialog" data-access aria-labelledby="access-title">
   <div class="access-body">
     <button type="button" class="access-close" data-access-close><span aria-hidden="true">×</span><span class="sr" data-l="he">סגירה</span><span class="sr" data-l="en">Close</span></button>
     <form class="access-form" data-access-form>
-      <h2 id="access-title"><span data-l="he">בקשת גישה לנובה</span><span data-l="en">Request access to Nova</span></h2>
-      <p class="access-lead"><span data-l="he">כמה שאלות קצרות, ונחזור אליך במייל עם הזמנה ל-Google&nbsp;Play.</span><span data-l="en">A few short questions, and we'll email you an invitation to Google&nbsp;Play.</span></p>
+      <h2 id="access-title"><span data-l="he">נובה ל-iPhone</span><span data-l="en">Nova for iPhone</span></h2>
+      <p class="access-lead"><span data-l="he">נובה זמינה כרגע רק לאנדרואיד. משאירים פרטים, ונעדכן במייל כשהיא תגיע ל-iPhone.</span><span data-l="en">Nova is Android-only for now. Leave your details, and we'll email you when she comes to iPhone.</span></p>
       <label class="field"><span class="field-label"><span data-l="he">שם</span><span data-l="en">Name</span></span>
         <input type="text" name="name" required maxlength="100" autocomplete="name"></label>
-      <label class="field"><span class="field-label"><span data-l="he">כתובת Gmail</span><span data-l="en">Gmail address</span></span>
-        <input type="email" name="email" required maxlength="254" autocomplete="email" inputmode="email" dir="ltr">
-        <span class="field-hint"><span data-l="he">Google Play מצרף בודקים לפי חשבון ה-Google שבטלפון, אז כדאי לכתוב את הכתובת הזו.</span><span data-l="en">Google Play adds testers by the Google account on their phone, so please use that address.</span></span></label>
-      <fieldset class="field"><legend><span data-l="he">הטלפון שלך</span><span data-l="en">Your phone</span></legend>
-        <div class="chips">{chip("phone", "android", "Android", "Android", True)}{chip("phone", "iphone", "iPhone", "iPhone")}</div>
-        <p class="field-hint" data-iphone-hint hidden><span data-l="he">כרגע נובה זמינה רק באנדרואיד. ב-iPhone נכניס אותך לרשימת ההמתנה.</span><span data-l="en">Nova is Android-only for now. On iPhone, we'll put you on the waiting list.</span></p></fieldset>
+      <label class="field"><span class="field-label"><span data-l="he">אימייל</span><span data-l="en">Email</span></span>
+        <input type="email" name="email" required maxlength="254" autocomplete="email" inputmode="email" dir="ltr"></label>
       <fieldset class="field"><legend><span data-l="he">מי את/ה?</span><span data-l="en">Who are you?</span></legend>
         <div class="chips">{"".join(chip("role", v, he, en, i == 0) for i, (v, he, en) in enumerate(roles))}</div></fieldset>
       <fieldset class="field"><legend><span data-l="he">איך שמעת על נובה?</span><span data-l="en">How did you hear about Nova?</span></legend>
@@ -405,11 +404,8 @@ def access_dialog() -> str:
     </form>
     <div class="access-done" data-access-done hidden>
       <h2><span data-l="he">תודה, קיבלנו!</span><span data-l="en">Thanks, we got it!</span></h2>
-      <p data-done="new" hidden><span data-l="he">נוסיף אותך לקבוצת הבודקים ונשלח הוראות התקנה לכתובת הזו.</span><span data-l="en">We'll add you to the testing group and email install instructions to this address.</span></p>
       <p data-done="waitlist" hidden><span data-l="he">נכנסת לרשימת ההמתנה. נעדכן כשנובה תגיע ל-iPhone.</span><span data-l="en">You're on the waiting list. We'll let you know when Nova comes to iPhone.</span></p>
       <p data-done="already" hidden><span data-l="he">הכתובת הזו כבר אצלנו ברשימה. נחזור אליך בקרוב.</span><span data-l="en">This address is already on our list. We'll be in touch soon.</span></p>
-      <p class="access-lead"><span data-l="he">בינתיים, מוזמנים לקבוצת הבודקים בווטסאפ.</span><span data-l="en">Meanwhile, you're welcome in the testers' WhatsApp group.</span></p>
-      <a class="btn" href="{wa}" target="_blank" rel="noopener">{ICONS["group"]}<span data-l="he">לקבוצת הבודקים בווטסאפ</span><span data-l="en">Join the WhatsApp group</span></a>
     </div>
   </div>
 </dialog>
@@ -420,7 +416,7 @@ def access_dialog() -> str:
   if (!dlg || typeof dlg.showModal !== 'function' || !window.fetch) return;
   var form = dlg.querySelector('[data-access-form]'), done = dlg.querySelector('[data-access-done]');
   var err = dlg.querySelector('[data-access-error]'), submit = dlg.querySelector('[data-access-submit]');
-  var hint = dlg.querySelector('[data-iphone-hint]'), from = 'page';
+  var from = 'page';
   var lang = function () {{ return document.documentElement.getAttribute('data-lang') === 'en' ? 'en' : 'he'; }};
   var MSG = {{
     he: {{ bad: 'כדאי לבדוק את הפרטים ולנסות שוב.', busy: 'היו כאן הרבה בקשות. אפשר לנסות שוב בעוד שעה.', net: 'משהו השתבש. אפשר לנסות שוב, או לכתוב לנו: ' + CONTACT }},
@@ -450,10 +446,9 @@ def access_dialog() -> str:
     if (t.closest('[data-access-close]')) dlg.close();
   }});
   dlg.addEventListener('click', function (e) {{ if (e.target === dlg) dlg.close(); }});
-  form.addEventListener('change', function () {{ hint.hidden = picked('phone') !== 'iphone'; }});
   form.addEventListener('submit', function (e) {{
     e.preventDefault();
-    var body = {{ name: field('name').value, email: field('email').value, phone: picked('phone'), role: picked('role'),
+    var body = {{ name: field('name').value, email: field('email').value, phone: 'iphone', role: picked('role'),
                  source: picked('source'), lang: lang(), consent: field('consent').checked, extra: field('extra').value }};
     submit.disabled = true; err.hidden = true;
     fetch(API + '/access-requests', {{ method: 'POST', headers: {{ 'Content-Type': 'application/json' }}, body: JSON.stringify(body) }})
@@ -462,10 +457,10 @@ def access_dialog() -> str:
         submit.disabled = false;
         if (res.status !== 200 && res.status !== 201) {{ fail(res.status === 429 ? 'busy' : res.status === 400 ? 'bad' : 'net'); return; }}
         var d = (res.body && res.body.data) || {{}};
-        var kind = d.alreadyListed ? 'already' : d.waitlist ? 'waitlist' : 'new';
+        var kind = d.alreadyListed ? 'already' : 'waitlist';
         [].forEach.call(done.querySelectorAll('[data-done]'), function (p) {{ p.hidden = p.getAttribute('data-done') !== kind; }});
-        form.hidden = true; done.hidden = false; form.reset(); hint.hidden = true;
-        if (window.gtag && !d.alreadyListed) gtag('event', 'request_access', {{ role: body.role, source: body.source, phone: body.phone, link_location: from }});
+        form.hidden = true; done.hidden = false; form.reset();
+        if (window.gtag && !d.alreadyListed) gtag('event', 'iphone_waitlist', {{ role: body.role, source: body.source, link_location: from }});
         if (window.novaCount && !d.alreadyListed) novaCount('form_ok');
       }})
       .catch(function () {{ submit.disabled = false; fail('net'); }});

@@ -159,7 +159,7 @@ footer.bottom a { color: var(--muted); }
 .sheet section.block:first-child, .sheet section.block[hidden]:first-child + section.block { border-top: 0; }
 .sheet .doc { padding-top: 28px; }
 
-/* ── Version 2: the conversation, icon cards, thoughts, sharing, privacy, the testers' calls to action. ── */
+/* ── Version 2: the conversation, icon cards, thoughts, sharing, privacy, the calls to action. ── */
 [hidden] { display: none !important; }
 .kicker { display: block; margin-bottom: 10px; font-family: var(--heading); font-size: 0.85rem; letter-spacing: 0.06em; color: var(--pink); }
 section.block > h2 { font-size: clamp(1.7rem, 3.4vw, 2.4rem); max-width: 22em; }
@@ -233,7 +233,7 @@ section.block > .sub, .split .sub { margin-top: 12px; color: var(--muted); max-w
 .thought-head svg { width: 20px; height: 20px; }
 .thought strong, .bubble.a strong { font-family: var(--heading); font-weight: 500; background: var(--mark); padding: 0 3px; border-radius: 4px; }
 
-/* The testers' strip, between sections. */
+/* The call-to-action strip, between sections. */
 .join-strip { margin-block: 8px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 28px; padding: 28px 32px; border-radius: 26px;
   background: color-mix(in srgb, var(--pink) 8%, var(--surface)); border: 1px solid color-mix(in srgb, var(--pink) 22%, var(--border)); }
 .join-strip h2 { font-size: 1.45rem; }
@@ -308,7 +308,7 @@ footer.bottom { padding-bottom: 96px; }
 .consent-open .dock { display: none !important; }
 @media (max-width: 600px) { .consent-long { display: none; } .consent-short { display: inline; } .consent { padding: 12px 14px; gap: 10px; } }
 
-/* The request-access form: a dialog over the page, a sheet from the bottom on phones. */
+/* The iPhone waiting list: a dialog over the page, a sheet from the bottom on phones. */
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .access { width: min(560px, calc(100% - 32px)); max-height: calc(100dvh - 32px); overflow: auto; padding: 0; border: 1px solid var(--border);
   border-radius: 22px; background: var(--surface); color: var(--text); box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.55); }

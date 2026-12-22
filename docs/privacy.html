@@ -159,7 +159,7 @@ footer.bottom a { color: var(--muted); }
 .sheet section.block:first-child, .sheet section.block[hidden]:first-child + section.block { border-top: 0; }
 .sheet .doc { padding-top: 28px; }
 
-/* ── Version 2: the conversation, icon cards, thoughts, sharing, privacy, the testers' calls to action. ── */
+/* ── Version 2: the conversation, icon cards, thoughts, sharing, privacy, the calls to action. ── */
 [hidden] { display: none !important; }
 .kicker { display: block; margin-bottom: 10px; font-family: var(--heading); font-size: 0.85rem; letter-spacing: 0.06em; color: var(--pink); }
 section.block > h2 { font-size: clamp(1.7rem, 3.4vw, 2.4rem); max-width: 22em; }
@@ -233,7 +233,7 @@ section.block > .sub, .split .sub { margin-top: 12px; color: var(--muted); max-w
 .thought-head svg { width: 20px; height: 20px; }
 .thought strong, .bubble.a strong { font-family: var(--heading); font-weight: 500; background: var(--mark); padding: 0 3px; border-radius: 4px; }
 
-/* The testers' strip, between sections. */
+/* The call-to-action strip, between sections. */
 .join-strip { margin-block: 8px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 28px; padding: 28px 32px; border-radius: 26px;
   background: color-mix(in srgb, var(--pink) 8%, var(--surface)); border: 1px solid color-mix(in srgb, var(--pink) 22%, var(--border)); }
 .join-strip h2 { font-size: 1.45rem; }
@@ -308,7 +308,7 @@ footer.bottom { padding-bottom: 96px; }
 .consent-open .dock { display: none !important; }
 @media (max-width: 600px) { .consent-long { display: none; } .consent-short { display: inline; } .consent { padding: 12px 14px; gap: 10px; } }
 
-/* The request-access form: a dialog over the page, a sheet from the bottom on phones. */
+/* The iPhone waiting list: a dialog over the page, a sheet from the bottom on phones. */
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .access { width: min(560px, calc(100% - 32px)); max-height: calc(100dvh - 32px); overflow: auto; padding: 0; border: 1px solid var(--border);
   border-radius: 22px; background: var(--surface); color: var(--text); box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.55); }
@@ -395,10 +395,15 @@ footer.bottom { padding-bottom: 96px; }
   var key = 'nova-landed:' + location.pathname, seen = false;
   try { seen = sessionStorage.getItem(key) === '1'; sessionStorage.setItem(key, '1'); } catch (e) {}
   if (!seen) window.novaCount('landing');
-  document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[href*="chat.whatsapp.com"]');
-    if (a) window.novaCount('whatsapp_click');
-  });
+  // The campaign tags travel on to Google Play as its install referrer, so Play Console shows which post brought an install.
+  var links = function () {
+    var u = window.novaUtm || {}, r = 'utm_source=' + encodeURIComponent(u.utm_source || 'hi-nova.com') +
+      '&utm_medium=' + encodeURIComponent(u.utm_medium || 'site') + (u.utm_campaign ? '&utm_campaign=' + encodeURIComponent(u.utm_campaign) : '');
+    [].forEach.call(document.querySelectorAll('a[data-play]'), function (a) {
+      a.href = a.href.split('&referrer=')[0] + '&referrer=' + encodeURIComponent(r);
+    });
+  };
+  document.addEventListener('DOMContentLoaded', links);
 })();
 </script></head><body><div class="sky">
 <span class="glow" aria-hidden="true" style="--c:#5B2350;--s:1.6;--x:0.15;--y:0.1;--o:0.35;--d:21s;--k:1.1;--dx:0.05;--dy:0.019"></span>
@@ -420,7 +425,7 @@ footer.bottom { padding-bottom: 96px; }
   </header>
   <div class="doc-head">
     <h1 data-l="he">מדיניות פרטיות</h1><h1 data-l="en">Privacy policy</h1>
-    <p class="updated" data-l="he">עודכנה לאחרונה: 18 בדצמבר 2026</p><p class="updated" data-l="en">Last updated: 18 December 2026</p>
+    <p class="updated" data-l="he">עודכנה לאחרונה: 22 בדצמבר 2026</p><p class="updated" data-l="en">Last updated: 22 December 2026</p>
   </div>
 </div>
 </div>
@@ -499,11 +504,12 @@ footer.bottom { padding-bottom: 96px; }
       <p>אתם יכולים לעיין במידע עליכם, לתקן אותו, לבקש עותק שלו או למחוק אותו. את רוב הדברים אפשר לעשות בעצמכם באפליקציה, כולל מחיקת החשבון; לכל השאר, כתבו לנו: <a href="mailto:hi@hi-nova.com">hi@hi-nova.com</a>. אם לדעתכם לא טיפלנו בפנייה כראוי, אפשר לפנות לרשות להגנת הפרטיות. תושבי האיחוד האירופי זכאים גם לזכויות לפי ה-GDPR, כולל פנייה לרשות הפיקוח במדינתם.</p>
 
       <h2 id="site">האתר hi-nova.com</h2>
-      <p>באתר אנחנו משתמשים ב-Google Analytics כדי לספור ביקורים ולהבין אילו חלקים בו עוזרים, למשל כמה אנשים מבקשים להצטרף לבדיקה. Google Analytics שומר עוגיות רק אם אישרת זאת בהודעה שמופיעה באתר; אחרת הוא מקבל רק אותות בסיסיים בלי עוגיות. המידע הזה לא קשור לחשבון בנובה ולא למסמכים, ולא משמש לפרסום. אפשר לשנות את הבחירה בכל רגע דרך "הגדרות עוגיות" בתחתית האתר.</p>
-      <p>בנוסף, השרת של נובה סופר ביקורים ולחיצות באתר בלי עוגיות ובלי לשמור כתובת IP או מזהה: רק התאריך, העמוד, השפה, אם הגעתם מטלפון, ומאיזה קישור או אתר הגעתם.</p>
+      <p>באתר אנחנו משתמשים ב-Google Analytics כדי לספור ביקורים ולהבין אילו חלקים בו עוזרים, למשל כמה אנשים ממשיכים ל-Google Play. Google Analytics שומר עוגיות רק אם אישרת זאת בהודעה שמופיעה באתר; אחרת הוא מקבל רק אותות בסיסיים בלי עוגיות. המידע הזה לא קשור לחשבון בנובה ולא למסמכים, ולא משמש לפרסום. אפשר לשנות את הבחירה בכל רגע דרך "הגדרות עוגיות" בתחתית האתר.</p>
+      <p>בנוסף, השרת של נובה סופר ביקורים ולחיצות באתר בלי עוגיות ובלי לשמור כתובת IP או מזהה: רק התאריך, העמוד, השפה, אם הגעתם מטלפון, ומאיזה קישור או אתר הגעתם. כשממשיכים מהאתר ל-Google Play, שם הקמפיין שבקישור עובר איתכם, כדי שנדע איזה פרסום הביא התקנות.</p>
 
-      <h2 id="access">טופס בקשת הגישה</h2>
-      <p>כדי לבקש להצטרף לבדיקה, אתם ממלאים באתר שם, כתובת Gmail (חשבון ה-Google שבטלפון), סוג הטלפון, מי אתם (למשל אדם פרטי או עורכי דין) ואיך שמעתם על נובה. אנחנו משתמשים בפרטים רק כדי לצרף אתכם לבדיקה דרך Google Play (נוסיף את הכתובת לרשימת הבודקים שם), לחזור אליכם במייל, ולדעת מאיפה מגיעים אלינו. הפרטים נשמרים במסד הנתונים של נובה (Supabase) ונשלחים לתיבת הדואר שלנו (Resend). הם לא נמכרים ולא משמשים לפרסום. נשמור אותם עד סוף תקופת הבדיקה, או עד שתבקשו למחוק אותם: <a href="mailto:hi@hi-nova.com">hi@hi-nova.com</a>.</p>
+      <h2 id="access">רשימת ההמתנה ל-iPhone</h2>
+      <p>כדי להצטרף לרשימת ההמתנה, אתם ממלאים באתר שם, כתובת אימייל, מי אתם (למשל אדם פרטי או עורכי דין) ואיך שמעתם על נובה. אנחנו משתמשים בפרטים רק כדי לעדכן אתכם כשנובה תגיע ל-iPhone, ולדעת מאיפה מגיעים אלינו. הפרטים נשמרים במסד הנתונים של נובה (Supabase) ונשלחים לתיבת הדואר שלנו (Resend). הם לא נמכרים ולא משמשים לפרסום. נשמור אותם עד שנעדכן אתכם, או עד שתבקשו למחוק אותם: <a href="mailto:hi@hi-nova.com">hi@hi-nova.com</a>.</p>
+      <p>ביקשתם בעבר להצטרף לבדיקה? הפרטים מהטופס ההוא נשמרים רק עד סוף תקופת הבדיקה.</p>
 
       <h2>גיל</h2>
       <p>נובה מיועדת לבני 18 ומעלה.</p>
@@ -583,11 +589,12 @@ footer.bottom { padding-bottom: 96px; }
       <p>You can access, correct, get a copy of, or delete the information about you. You can do most of this yourself in the app, including deleting your account; for anything else, write to us: <a href="mailto:hi@hi-nova.com">hi@hi-nova.com</a>. If you think we haven't handled a request properly, you can contact Israel's Privacy Protection Authority. EU residents also have rights under the GDPR, including complaining to their local supervisory authority.</p>
 
       <h2 id="site-en">The hi-nova.com website</h2>
-      <p>On the website we use Google Analytics to count visits and understand which parts help, for example how many people ask to join the test. Google Analytics sets cookies only if you accept them in the notice on the site; otherwise it receives only basic, cookieless signals. This is not linked to your Nova account or documents, and it is not used for advertising. You can change your choice at any time with "Cookie settings" at the bottom of the site.</p>
-      <p>Nova's server also counts visits and clicks on the site without cookies and without storing your IP address or any identifier: only the date, the page, the language, whether you came from a phone, and which link or site brought you.</p>
+      <p>On the website we use Google Analytics to count visits and understand which parts help, for example how many people go on to Google Play. Google Analytics sets cookies only if you accept them in the notice on the site; otherwise it receives only basic, cookieless signals. This is not linked to your Nova account or documents, and it is not used for advertising. You can change your choice at any time with "Cookie settings" at the bottom of the site.</p>
+      <p>Nova's server also counts visits and clicks on the site without cookies and without storing your IP address or any identifier: only the date, the page, the language, whether you came from a phone, and which link or site brought you. When you go on from the site to Google Play, the campaign name in the link goes along, so we know which post brought installs.</p>
 
-      <h2 id="access-en">The request-access form</h2>
-      <p>To ask to join the test, you fill in your name, your Gmail address (the Google account on your phone), your type of phone, who you are (for example a private person or a lawyer) and how you heard about Nova. We use these details only to add you to the test through Google Play (we add the address to its list of testers), to get back to you by email, and to learn how people find us. They are stored in Nova's database (Supabase) and emailed to our inbox (Resend). They are never sold or used for advertising. We keep them until the test ends, or until you ask us to delete them: <a href="mailto:hi@hi-nova.com">hi@hi-nova.com</a>.</p>
+      <h2 id="access-en">The iPhone waiting list</h2>
+      <p>To join the waiting list, you fill in your name, your email address, who you are (for example a private person or a lawyer) and how you heard about Nova. We use these details only to tell you when Nova comes to iPhone, and to learn how people find us. They are stored in Nova's database (Supabase) and emailed to our inbox (Resend). They are never sold or used for advertising. We keep them until we've told you, or until you ask us to delete them: <a href="mailto:hi@hi-nova.com">hi@hi-nova.com</a>.</p>
+      <p>Asked to join the test in the past? The details from that form are kept only until the testing period ends.</p>
 
       <h2>Age</h2>
       <p>Nova is meant for people aged 18 and over.</p>
@@ -639,8 +646,8 @@ footer.bottom { padding-bottom: 96px; }
     if (t.closest('[data-consent-open]')) { e.preventDefault(); set(true); return; }
     if (!window.gtag) return;
     var a = t.closest('a');
-    // request_access is sent by the form when a request is saved (ACCESS below), not on a click.
-    if (a && /chat\.whatsapp\.com/.test(a.href)) gtag('event', 'join_whatsapp', { link_location: a.closest('[id]') ? a.closest('[id]').id : 'page' });
+    // iphone_waitlist is sent by the form when a place is saved (ACCESS below), not on a click.
+    if (a && a.hasAttribute('data-play')) gtag('event', 'play_click', { link_location: a.closest('[id]') ? a.closest('[id]').id : 'page' });
     var lang = t.closest('[data-set-lang]');
     if (lang) gtag('event', 'switch_language', { language: lang.getAttribute('data-set-lang') });
   });
