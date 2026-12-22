@@ -217,6 +217,14 @@ section.block > .sub, .split .sub { margin-top: 12px; color: var(--muted); max-w
           mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='9.5' fill='none' stroke='black' stroke-width='1.8'/%3E%3Cpath d='M8 12.3l2.7 2.7L16.2 9.4' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; }
 .ticks b { font-weight: 600; }
 
+/* Why we created Nova: a short story above the four trust cards. */
+.story { margin-top: 18px; max-width: 42em; font-size: 1.12rem; line-height: 1.7; }
+.story p { margin: 0 0 14px; }
+.who-head { margin-top: 40px; font-size: 1.3rem; }
+.who-head + .who-head + .cards { margin-top: 20px; }
+.cta small.iphone { max-width: 36em; line-height: 1.6; }
+.final .cta small.iphone { margin-inline: auto; }
+
 /* Thoughts: the app's thought cards, a little staggered. */
 .split { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
 .split > * { min-width: 0; }
@@ -290,8 +298,9 @@ footer.bottom { padding-bottom: 96px; }
 .gallery figure { margin: 0; display: grid; justify-items: center; gap: 12px; }
 .gallery img { width: 100%; max-width: 236px; height: auto; filter: drop-shadow(0 22px 28px rgba(28, 29, 33, 0.22)); }
 .gallery figcaption { text-align: center; font-family: var(--heading); font-weight: 500; font-size: 0.98rem; }
-.showcase { margin: 34px 0 0; display: grid; justify-items: center; }
-.showcase video { width: 100%; max-width: 236px; height: auto; border-radius: 22px; filter: drop-shadow(0 22px 28px rgba(28, 29, 33, 0.22)); }
+.showcase { margin: 0; scroll-margin-top: 28px; display: grid; justify-items: center; }
+.showcase video { width: 100%; max-width: 340px; height: auto; border-radius: 28px; filter: drop-shadow(0 22px 28px rgba(28, 29, 33, 0.22)); }
+
 .fine { margin-top: 16px; color: var(--muted); font-size: 0.85rem; text-align: center; }
 @media (max-width: 820px) {
   .gallery { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 16px; padding-bottom: 10px; margin-inline: -16px; padding-inline: 16px; }
@@ -341,6 +350,8 @@ footer.bottom { padding-bottom: 96px; }
   .access { width: 100%; max-width: 100%; margin: auto 0 0; border-radius: 22px 22px 0 0; max-height: 92dvh; }
   .access-body { padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
 }
+
+.action .fine { text-align: start; }
 </style><script>
 (function () {
   var root = document.documentElement;
@@ -436,7 +447,8 @@ footer.bottom { padding-bottom: 96px; }
       <p class="lede" data-l="en">Snap a policy, a contract or a warranty. Nova reads it, finds the dates and reminds you a week and a day before. Have a question? She answers, in writing or out loud, and shows the page the answer came from.</p>
       <div class="cta">
         <a class="btn" href="https://play.google.com/store/apps/details?id=com.hinova.app" target="_blank" rel="noopener" data-play><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10.5M7.5 10.5L12 15l4.5-4.5"/><path d="M4.5 16v2A2.5 2.5 0 0 0 7 20.5h10a2.5 2.5 0 0 0 2.5-2.5v-2"/></svg><span data-l="he">להורדה מ-Google&nbsp;Play</span><span data-l="en">Get it on Google&nbsp;Play</span></a>
-        <small data-l="he">יש לכם iPhone? <a href="mailto:hi@hi-nova.com?subject=Nova%20iPhone" data-access-open>הצטרפו לרשימת ההמתנה</a></small><small data-l="en">On iPhone? <a href="mailto:hi@hi-nova.com?subject=Nova%20iPhone" data-access-open>Join the waiting list</a></small>
+        <a class="btn alt" href="#film" data-l="he">לראות את נובה בפעולה</a><a class="btn alt" href="#film" data-l="en">See Nova in action</a>
+        <small class="iphone" data-l="he">נובה כעת בתקופת הרצה ופועלת רק על אנדרואיד! אנחנו יודעים. מבאס. יש לכם אייפון? לא שכחנו אתכם. <a href="mailto:hi@hi-nova.com?subject=Nova%20iPhone" data-access-open>הצטרפו לרשימת ההמתנה</a> ונודיע לכם כשהאפליקציה תהיה זמינה!</small><small class="iphone" data-l="en">Nova is in a trial period and works only on Android for now! We know. Bummer. Have an iPhone? We haven&#39;t forgotten you. <a href="mailto:hi@hi-nova.com?subject=Nova%20iPhone" data-access-open>Join the waiting list</a> and we&#39;ll tell you when the app is ready!</small>
       </div>
     </div>
 
@@ -469,6 +481,32 @@ footer.bottom { padding-bottom: 96px; }
     <span class="kicker" data-l="he">לאנשי מקצוע</span><span class="kicker" data-l="en">For professionals</span>
     <p class="sub" data-l="he">עורכי דין, מעצבי פנים, אדריכלים ומשכירים: משתפים עם הלקוח תיקייה אחת, והלקוח שואל את נובה במקום להתקשר אליכם.</p>
     <p class="sub" data-l="en">Lawyers, interior designers, architects and landlords: share one folder with your client, and the client asks Nova instead of calling you.</p>
+  </section>
+
+  <!-- One use case from start to finish, in each language: film/ holds what it is made from. Silent, sample documents only.
+       Plays only while on screen, and loads nothing until then. -->
+  <section class="block split action" id="action">
+    <div>
+      <span class="kicker" data-l="he">נובה בפעולה</span><span class="kicker" data-l="en">See Nova in action</span>
+      <h2 data-l="he">פוליסה אחת, מהצילום ועד התזכורת</h2>
+      <h2 data-l="en">One policy, from the photo to the reminder</h2>
+      <p class="sub" data-l="he">הגיעה פוליסת ביטוח חדשה לרכב. ככה נראה מה שקורה איתה אצל נובה.</p>
+      <p class="sub" data-l="en">A new car insurance policy arrives. This is what happens to it with Nova.</p>
+      <ul class="ticks">
+        <li><span data-l="he"><b>קוראת ומנתחת.</b> התוקף, הסכומים והפרטים החשובים, כל אחד עם מספר העמוד.</span><span data-l="en"><b>Reads and analyses.</b> The expiry date, the amounts and the details that matter, each with its page number.</span></li>
+        <li><span data-l="he"><b>שמה לב.</b> לנובה יש מחשבה: כיסוי לשמשות ולמראות שלא חיפשתם.</span><span data-l="en"><b>Notices.</b> Nova has a thought: cover for windows and mirrors you weren't looking for.</span></li>
+        <li><span data-l="he"><b>עונה, בכתב ובקול.</b> שואלים בצ'אט, או פשוט מתקשרים אליה.</span><span data-l="en"><b>Answers, in writing and out loud.</b> Ask in the chat, or simply call her.</span></li>
+        <li><span data-l="he"><b>מזכירה.</b> שבוע לפני שהביטוח נגמר, מגיעה התראה לטלפון.</span><span data-l="en"><b>Reminds.</b> A week before the insurance runs out, a notification reaches your phone.</span></li>
+      </ul>
+      <p class="fine" data-l="he">הדגמה מונפשת, בלי קול, עם מסמכים לדוגמה.</p>
+      <p class="fine" data-l="en">An animated demo, without sound, using sample documents.</p>
+    </div>
+    <figure class="showcase" id="film">
+      <video data-showcase data-l="he" muted loop playsinline preload="none" poster="img/action-he.jpg" width="720" height="1280"
+        aria-label="סרטון הדגמה: נובה קוראת פוליסת ביטוח רכב, מוצאת בה פרטים, מספרת על מחשבה, עונה בצ'אט ובשיחה קולית, ומזכירה שבוע לפני שהביטוח נגמר"><source src="img/action-he.mp4" type="video/mp4"></video>
+      <video data-showcase data-l="en" muted loop playsinline preload="none" poster="img/action-en.jpg" width="720" height="1280"
+        aria-label="Demo: Nova reads a car insurance policy, finds its details, shares a thought, answers in chat and in a voice call, and reminds a week before the insurance ends"><source src="img/action-en.mp4" type="video/mp4"></video>
+    </figure>
   </section>
 
   <section class="block" id="what">
@@ -507,11 +545,6 @@ footer.bottom { padding-bottom: 96px; }
     <span class="kicker" data-l="he">ככה זה נראה</span><span class="kicker" data-l="en">See it</span>
     <h2 data-l="he">נובה, מקרוב</h2>
     <h2 data-l="en">Nova, up close</h2>
-    <!-- 13 s, muted, Hebrew captions: plays only while on screen, and loads nothing until then. -->
-    <figure class="showcase" data-l="he">
-      <video data-showcase muted loop playsinline preload="none" poster="img/showcase-poster.jpg" width="320" height="568"
-        aria-label="סרטון קצר: שואלים את נובה שאלה, מדברים איתה בקול, ורואים מה עומד לפוג"><source src="img/showcase.mp4" type="video/mp4"></video>
-    </figure>
     <div class="gallery">
       <figure><img src="img/phone-answers.webp" width="709" height="1200" loading="lazy" alt="Nova answering a question about a car insurance policy, with the source page">
         <figcaption><span data-l="he">שואלים, ונובה עונה עם מקור</span><span data-l="en">Ask, and Nova answers with the source</span></figcaption></figure>
@@ -672,8 +705,20 @@ footer.bottom { padding-bottom: 96px; }
        Every line here is also in the privacy policy; change both together. -->
   <section class="block" id="who">
     <span class="kicker" data-l="he">מי אנחנו</span><span class="kicker" data-l="en">Who we are</span>
-    <h2 data-l="he">כדאי לדעת למי נותנים את הניירת</h2>
-    <h2 data-l="en">You should know who you're trusting with your papers</h2>
+    <h2 data-l="he">למה יצרנו את נובה</h2>
+    <h2 data-l="en">Why we created Nova</h2>
+    <div class="story" data-l="he">
+      <p>בכל בית יש מישהו שיודע איפה הכול: מתי נגמר הביטוח, איפה חוזה השכירות, כמה זמן נשאר לאחריות על המקרר. וכשגם הוא לא זוכר, כולם מחפשים: בקלסר, במייל, בדרייב, בקבוצת הווטסאפ.</p>
+      <p>הניירת של החיים לא באמת מסובכת. היא פשוט מפוזרת, ומזכירה את עצמה רק כשכבר מאוחר.</p>
+      <p>אז יצרנו את נובה: מישהי שקוראת את המסמכים, זוכרת אותם בשבילכם ומזכירה לפני שצריך. היא מראה מאיפה הגיעה כל תשובה. ומכיוון שאלה המסמכים הכי אישיים שיש, הכלל הראשון שלנו פשוט: הניירת שלכם היא שלכם. אנחנו לא מוכרים אותה, ואתם יכולים למחוק אותה בכל רגע.</p>
+    </div>
+    <div class="story" data-l="en">
+      <p>In every home, someone knows where everything is: when the insurance ends, where the lease is, how long the fridge is still under warranty. And when even they don't remember, everyone starts searching: the binder, the email, the Drive, the WhatsApp group.</p>
+      <p>Life's paperwork isn't really complicated. It's just scattered, and it only reminds you of itself when it's already late.</p>
+      <p>So we created Nova: someone who reads your documents, remembers them for you and reminds you before you need them. She shows where every answer came from. And because these are the most personal papers there are, our first rule is simple: your papers are yours. We don't sell them, and you can delete them at any time.</p>
+    </div>
+    <h3 class="who-head" data-l="he">וכדאי לדעת למי נותנים את הניירת</h3>
+    <h3 class="who-head" data-l="en">And you should know who you're trusting with your papers</h3>
     <div class="cards four">
       <article class="card">
         <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c.6-3.3 3-5.2 6-5.2s5.4 1.9 6 5.2"/><path d="M15.5 5a3 3 0 0 1 0 6M17.5 14.6c1.9.6 3.1 2.3 3.5 4.9"/></svg></span>
@@ -715,7 +760,7 @@ footer.bottom { padding-bottom: 96px; }
       <h2 data-l="en">Let Nova do the remembering</h2>
       <p data-l="he">מתקינים, מצלמים מסמך אחד, ושואלים את השאלה הראשונה.</p>
       <p data-l="en">Install the app, snap one document, and ask your first question.</p>
-      <div class="cta"><a class="btn" href="https://play.google.com/store/apps/details?id=com.hinova.app" target="_blank" rel="noopener" data-play><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10.5M7.5 10.5L12 15l4.5-4.5"/><path d="M4.5 16v2A2.5 2.5 0 0 0 7 20.5h10a2.5 2.5 0 0 0 2.5-2.5v-2"/></svg><span data-l="he">להורדה מ-Google&nbsp;Play</span><span data-l="en">Get it on Google&nbsp;Play</span></a><small data-l="he">יש לכם iPhone? <a href="mailto:hi@hi-nova.com?subject=Nova%20iPhone" data-access-open>הצטרפו לרשימת ההמתנה</a></small><small data-l="en">On iPhone? <a href="mailto:hi@hi-nova.com?subject=Nova%20iPhone" data-access-open>Join the waiting list</a></small></div>
+      <div class="cta"><a class="btn" href="https://play.google.com/store/apps/details?id=com.hinova.app" target="_blank" rel="noopener" data-play><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10.5M7.5 10.5L12 15l4.5-4.5"/><path d="M4.5 16v2A2.5 2.5 0 0 0 7 20.5h10a2.5 2.5 0 0 0 2.5-2.5v-2"/></svg><span data-l="he">להורדה מ-Google&nbsp;Play</span><span data-l="en">Get it on Google&nbsp;Play</span></a><small class="iphone" data-l="he">נובה כעת בתקופת הרצה ופועלת רק על אנדרואיד! אנחנו יודעים. מבאס. יש לכם אייפון? לא שכחנו אתכם. <a href="mailto:hi@hi-nova.com?subject=Nova%20iPhone" data-access-open>הצטרפו לרשימת ההמתנה</a> ונודיע לכם כשהאפליקציה תהיה זמינה!</small><small class="iphone" data-l="en">Nova is in a trial period and works only on Android for now! We know. Bummer. Have an iPhone? We haven&#39;t forgotten you. <a href="mailto:hi@hi-nova.com?subject=Nova%20iPhone" data-access-open>Join the waiting list</a> and we&#39;ll tell you when the app is ready!</small></div>
       <small data-l="he">או כתבו לנו: <a href="mailto:hi@hi-nova.com">hi@hi-nova.com</a></small><small data-l="en">Or write to us: <a href="mailto:hi@hi-nova.com">hi@hi-nova.com</a></small>
     </div>
   </section>
@@ -795,15 +840,17 @@ footer.bottom { padding-bottom: 96px; }
   if (pros && (window.novaUtm || {}).utm_source === 'linkedin') pros.hidden = false;
   // The clip plays only while it is on screen, so it costs nothing to anyone who doesn't scroll to it.
   // With reduced motion, or without IntersectionObserver, it waits for a tap.
-  var v = document.querySelector('[data-showcase]');
-  if (!v) return;
+  // There is one per language; the hidden one is never on screen, so it never loads.
+  var films = document.querySelectorAll('[data-showcase]');
   var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (still || !('IntersectionObserver' in window)) { v.controls = true; return; }
-  new IntersectionObserver(function (entries) {
+  if (still || !('IntersectionObserver' in window)) { films.forEach(function (v) { v.controls = true; }); return; }
+  var seen = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
+      var v = e.target;
       if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause();
     });
-  }, { threshold: 0.5 }).observe(v);
+  }, { threshold: 0.4 });
+  films.forEach(function (v) { seen.observe(v); });
 })();
 </script>
 <dialog class="access" id="access-dialog" data-access aria-labelledby="access-title">

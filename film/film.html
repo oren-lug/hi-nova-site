@@ -1,0 +1,127 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600&family=Rubik:wght@500&display=block" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:360px;height:640px;overflow:hidden;background:#111114;font-family:Heebo;color:#1C1D21}
+#stage{position:relative;width:360px;height:640px;overflow:hidden;background:radial-gradient(circle at 92% 4%,rgba(232,67,126,.34),transparent 46%),radial-gradient(circle at 4% 30%,rgba(91,35,80,.75),transparent 52%),linear-gradient(#1E1E24,#111114 60%,#0B0B0E)}
+.cap{position:absolute;inset-inline:18px;top:20px;height:78px;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;font:500 25px/1.25 Rubik;opacity:0;text-wrap:balance}
+.cap em{font-style:normal;color:#FF7FA9}
+#phone{position:absolute;left:24px;top:112px;width:312px;height:600px;border-radius:40px 40px 0 0;background:#08080A;box-shadow:0 0 0 1px rgba(255,255,255,.13),0 30px 60px -10px rgba(0,0,0,.8);padding:7px 7px 0}
+#screen{position:relative;width:298px;height:593px;border-radius:33px 33px 0 0;overflow:hidden;background:#FBFAF7}
+#scr{position:absolute;top:0;left:0;width:360px;height:716px;transform-origin:0 0;transform:scale(.82778);direction:ltr}
+.v{position:absolute;inset:0;opacity:0;overflow:hidden}
+[dir=rtl] .v,[dir=rtl].v{direction:rtl}
+.status{position:absolute;z-index:9;top:12px;left:24px;right:24px;display:flex;justify-content:space-between;align-items:center;color:#fff;font:500 13px Rubik;direction:ltr}
+.sky{background:radial-gradient(circle at 90% 0,rgba(232,67,126,.34),transparent 50%),radial-gradient(circle at 0 90%,rgba(91,35,80,.6),transparent 50%),linear-gradient(#1E1E24,#111114 55%,#0B0B0E)}
+.scene{position:absolute;top:0;left:0;right:0;height:210px;background:radial-gradient(circle at 34% 62%,rgba(214,150,96,.55),transparent 38%),linear-gradient(#2A2D3A,#4A4650 55%,#6B5A55 72%,#33323A)}
+.scene i{position:absolute;left:-20px;right:-20px;bottom:0;height:52px;background:#25262d;border-radius:55% 45% 0 0/60% 45% 0 0}
+.glass{position:absolute;top:40px;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);display:grid;place-items:center;color:#fff}
+.ttl{position:absolute;top:114px;inset-inline:20px;color:#fff}
+.ttl small{display:block;font-size:13px;height:19px;color:rgba(255,255,255,.82)}
+.ttl b{display:block;font:500 25px/32px Rubik;white-space:nowrap}
+.panel{position:absolute;top:186px;left:0;right:0;height:900px;background:#FBFAF7;border-radius:28px 28px 0 0;padding:20px;overflow:hidden}
+.card{background:#fff;border:1px solid #ECE9E2;border-radius:18px;padding:16px}
+.mut{color:#6B6D74;font-size:13px;line-height:18px}
+.h{font:500 17px/23px Rubik}
+.btn{height:46px;border-radius:14px;background:#1C1D21;color:#FBFAF7;font:500 16px Rubik;display:grid;place-items:center}
+.fact{display:flex;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid #ECE9E2;opacity:0}
+.fact:last-child{border:0}
+.fact .ic{width:36px;height:36px;border-radius:50%;background:#EFEBE6;display:grid;place-items:center;flex:none}
+.fact b{display:block;font-weight:500;font-size:16px;line-height:22px}
+.fact .pg{margin-inline-start:auto;align-self:flex-start;font-size:12px;color:#6B6D74}
+.row{display:flex;align-items:center;gap:10px}
+.q{align-self:flex-end;max-width:85%;background:#1C1D21;color:#FBFAF7;border-radius:18px;padding:8px 16px;font-size:16px;line-height:22px;opacity:0}
+.a{display:flex;gap:10px;align-items:flex-start;opacity:0;font-size:16px;line-height:23px}
+.a>div{flex:1;display:grid;gap:9px;justify-items:start}
+.n{font-size:11px;background:#EFEBE6;color:#6B6D74;padding:1px 5px;border-radius:3px;margin-inline:3px}
+.src,.chip{display:inline-flex;gap:6px;align-items:center;border:1px solid #ECE9E2;background:#fff;border-radius:99px;padding:5px 12px;font-size:13px;line-height:18px}
+.chip{font-weight:500;padding:7px 14px}
+.w{opacity:0}
+.sub{position:absolute;left:16px;right:16px;bottom:22px;border-radius:20px;padding:13px 16px;font-size:16px;line-height:23px;opacity:0;box-shadow:0 18px 40px -12px rgba(0,0,0,.75);z-index:20}
+.sub small{display:block;font:500 12px/18px Rubik;margin-bottom:2px}
+.sub.u{background:#2A2B30;color:#fff}.sub.u small{color:rgba(255,255,255,.65)}
+.sub.nv{background:#fff;color:#1C1D21}.sub.nv small{color:#E8437E}
+.sub b{font:500 16px Rubik;background:#FFF4D6;border-radius:4px}
+#tap{position:absolute;width:40px;height:40px;margin:-20px;border-radius:50%;background:rgba(232,67,126,.4);border:2px solid rgba(255,127,169,.9);opacity:0;z-index:30}
+#end{position:absolute;inset:0;z-index:40;opacity:0;display:grid;place-content:center;justify-items:center;gap:20px;text-align:center;color:#fff;background:radial-gradient(circle at 90% 5%,rgba(232,67,126,.45),transparent 52%),radial-gradient(circle at 5% 95%,rgba(91,35,80,.85),transparent 55%),linear-gradient(#1E1E24,#0B0B0E);padding:26px}
+#end h1{font:500 33px/1.25 Rubik;text-wrap:balance}#end h1 em{font-style:normal;color:#FF7FA9}
+#end p{font-size:17px;color:rgba(255,255,255,.8)}
+</style></head><body><div id="stage"></div>
+<script src="liquid.js"></script><script>
+const lang=new URLSearchParams(location.search).get('l')||'he',he=lang==='he';
+const T=he?{caps:['הגיעה פוליסת ביטוח חדשה.<br><em>מצלמים, וזהו.</em>','נובה קוראת ומוצאת<br><em>מה שחשוב</em>','ושמה לב<br><em>למה שלא חיפשתם</em>','שואלים, ונובה עונה<br><em>עם מספר העמוד</em>','או פשוט<br><em>מדברים איתה</em>','ומזכירה לכם<br><em>לפני שתצטרכו לזכור</em>'],
+ nova:'נובה',reading:'Nova קוראת את המסמך. זה לוקח בדרך כלל פחות מדקה.',eyebrow:'מאזדה 3 · ביטוח רכב · הראל',title:'פוליסת ביטוח רכב 2026',until:'בתוקף עד',left:'עוד 360 ימים',folder:'תיקייה',car:'מאזדה 3',found:'Nova מצאה 6 פרטים',foundSub:'הקשה על פרט מראה את המילים שממנו הוא נלקח',
+ facts:[['cal','תחילת הביטוח','15/03/2026','עמ׳ 1'],['mon','השתתפות עצמית','₪1,850','עמ׳ 1'],['mon','פרמיה שנתית','₪3,744','עמ׳ 2'],['txt','כיסוי שמשות ומראות','עד ₪1,500 לתביעה','עמ׳ 2']],
+ thought:'לנובה יש מחשבה',open:'לפתוח',later:'לא עכשיו',th:'הפוליסה מכסה גם שמשות ומראות, עד ₪1,500 לתביעה.',s2:'פוליסת ביטוח רכב · עמ׳ 2',s1:'פוליסת ביטוח רכב · עמ׳ 1',more:'ספרי לי עוד',voice:'שיחה קולית',q:'ומה ההשתתפות העצמית בשמשות?',an:'ההשתתפות העצמית בשמשות היא ₪450',end:'סיום השיחה',speak:'מדברת',listen:'מקשיבה…',priv:'Nova לא שומרת הקלטות. Google עשויה לשמור נתוני שיחה לזמן קצר לבטיחות ולהמשך שיחות ארוכות.',
+ you:'אתם',uq:'עד מתי הביטוח בתוקף?',na:'הביטוח בתוקף עד <b>14 במרץ 2027</b>. זה כתוב בעמוד הראשון של הפוליסה.',day:'יום ראשון, 7 במרץ',rem:'משהו במסמכים שלך מתקרב בעוד שבוע',now:'עכשיו',e1:'נובה מזכירה לכם<br><em>לפני שתצטרכו לזכור</em>',e2:'לאנדרואיד, ב-Google Play'}
+:{caps:['A new insurance policy.<br><em>Snap it. Done.</em>','Nova reads it and finds<br><em>what matters</em>','And notices what you<br><em>weren\'t looking for</em>','Ask, and Nova answers<br><em>with the page number</em>','Or simply<br><em>talk to her</em>','And reminds you before<br><em>you need to remember</em>'],
+ nova:'Nova',reading:'Nova is reading this document. It usually takes under a minute.',eyebrow:'Mazda 3 · Car insurance · Harel',title:'Car insurance policy 2026',until:'Valid until',left:'360 days left',folder:'Folder',car:'Mazda 3',found:'Nova found 6 details',foundSub:'Tap a detail to see the words it came from',
+ facts:[['cal','Cover starts','15/03/2026','p. 1'],['mon','Excess','₪1,850','p. 1'],['mon','Yearly premium','₪3,744','p. 2'],['txt','Windows and mirrors','Up to ₪1,500 a claim','p. 2']],
+ thought:'Nova has a thought',open:'Open',later:'Not now',th:'The policy also covers windows and mirrors, up to ₪1,500 a claim.',s2:'Car insurance policy · p. 2',s1:'Car insurance policy · p. 1',more:'Tell me more',voice:'Voice chat',q:"And what's the excess for windows?",an:'The excess for windows is ₪450',end:'End call',speak:'Speaking',listen:'Listening…',priv:"Nova doesn't keep recordings. Google may keep call data briefly for safety and to continue long calls.",
+ you:'You',uq:'How long is my insurance valid?',na:'It is valid until <b>14 March 2027</b>. It says so on the first page of the policy.',day:'Sunday, 7 March',rem:'Something in your documents is due in a week',now:'now',e1:'Nova reminds you<br>before <em>you need to remember</em>',e2:'For Android, on Google Play'};
+const HEX="M42.21 16.5Q50 12 57.79 16.5L75.11 26.5Q82.91 31 82.91 40L82.91 60Q82.91 69 75.11 73.5L57.79 83.5Q50 88 42.21 83.5L24.89 73.5Q17.09 69 17.09 60L17.09 40Q17.09 31 24.89 26.5Z",N="M37 64L37 41Q37 36 40.4 39.66L59.6 60.34Q63 64 63 59L63 36";let bi=0;
+const badge=s=>{const u='b'+bi++;return `<svg width="${s}" height="${s}" viewBox="0 0 100 100" style="flex:none"><defs><linearGradient id="g${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF7FA9"/><stop offset="1" stop-color="#E8437E"/></linearGradient><mask id="m${u}" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><path d="${HEX}" fill="#fff"/><path d="${N}" fill="none" stroke="#000" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></mask></defs><rect width="100" height="100" fill="url(#g${u})" mask="url(#m${u})"/></svg>`};
+const ic=(p,s=20,c='currentColor')=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const I={cal:'<rect x="4" y="5.5" width="16" height="14.5" rx="2.2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/>',mon:'<circle cx="12" cy="12" r="8.5"/><path d="M14.5 9.3c-.5-.9-1.4-1.3-2.5-1.3-1.4 0-2.5.7-2.5 1.9 0 2.7 5 1.3 5 4 0 1.3-1.1 2.1-2.5 2.1-1.2 0-2.2-.5-2.7-1.5M12 6.5v11"/>',txt:'<path d="M5 7.5h14M5 12h14M5 16.5h9"/>',bulb:'<path d="M9 17.5h6M10 20.5h4M12 3.5a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V17.5h5.2v-1.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3.5z"/>',doc:'<path d="M7 3h7l5 5v13H7zM14 3v5h5"/>',mic:'<path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3"/>',back:he?'<path d="M9 6l6 6-6 6"/>':'<path d="M15 6l-6 6 6 6"/>',lock:'<rect x="5" y="10.5" width="14" height="10" rx="2.2"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/>'};
+const D=`dir="${he?'rtl':'ltr'}"`,start=he?'right':'left',endS=he?'left':'right';
+const words=s=>s.split(' ').map(w=>`<span class="w">${w} </span>`).join('');
+document.getElementById('stage').innerHTML=T.caps.map((c,i)=>`<div class="cap" id="cap${i}" ${D}><span>${c}</span></div>`).join('')+`
+<div id="phone"><div id="screen"><div id="scr"><div class="status"><span id="clock">9:41</span><svg width="44" height="14" viewBox="0 0 44 14" fill="none" stroke="#fff" stroke-width="1.5"><path d="M2 5a10 10 0 0 1 14 0M4.5 8a6.5 6.5 0 0 1 9 0M7.5 11a2 2 0 0 1 3 0" stroke-linecap="round"/><rect x="23" y="2" width="17" height="10" rx="3"/><rect x="25" y="4" width="12" height="6" rx="1.5" fill="#fff" stroke="none"/></svg></div>
+<div class="v sky" id="splash" style="z-index:5"><div style="position:absolute;left:0;right:0;top:250px;display:grid;justify-items:center" id="splogo">${badge(130)}</div></div>
+<div class="v" id="doc" ${D}><div class="scene"><i></i></div><div class="glass" style="${start}:16px">${ic(I.back)}</div>
+ <div class="ttl" id="t0"><small></small><b style="direction:ltr;text-align:${start}">IMG_2041.jpg</b></div><div class="ttl" id="t1" style="opacity:0"><small>${T.eyebrow}</small><b>${T.title}</b></div>
+ <div class="panel"><div id="scroll" style="position:relative">
+  <div class="card row" id="rd"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E8437E" stroke-width="2.5" stroke-linecap="round" id="spin" style="flex:none"><path d="M12 3a9 9 0 1 1-9 9"/></svg><span style="font-size:16px;line-height:22px">${T.reading}</span></div>
+  <div id="tc" class="card" style="position:absolute;top:0;left:0;right:0;opacity:0;display:grid;gap:8px"><div class="row" style="gap:8px">${ic(I.bulb)}<span class="h">${T.thought}</span></div><div class="mut">${T.title}</div><div class="btn" id="openb">${T.open}</div><div style="text-align:center;font-weight:500;padding:6px">${T.later}</div></div>
+  <div id="an" style="position:absolute;top:0;left:0;right:0;opacity:0">
+   <div class="row" style="gap:16px;margin-bottom:14px"><svg width="64" height="64" viewBox="0 0 64 64" style="transform:rotate(-90deg);flex:none"><circle cx="32" cy="32" r="30" fill="none" stroke="#ECE9E2" stroke-width="4"/><circle id="ring" cx="32" cy="32" r="30" fill="none" stroke="#5C8A69" stroke-width="4" stroke-linecap="round" stroke-dasharray="188.5" stroke-dashoffset="188.5"/></svg><div><div class="mut">${T.until}</div><div style="font:500 28px/34px Rubik">14/03/2027</div><div style="font-size:13px;color:#5C8A69">${T.left}</div></div></div>
+   <div class="card row" style="padding:11px 16px;border-radius:14px;margin-bottom:16px"><span class="mut">${T.folder}</span><b style="font-weight:500">${T.car}</b></div>
+   <div class="h">${T.found}</div><div class="mut" style="margin-bottom:10px">${T.foundSub}</div>
+   <div class="card" style="padding:2px 14px">${T.facts.map((f,i)=>`<div class="fact" id="f${i}"><span class="ic">${ic(I[f[0]],18)}</span><div><span class="mut">${f[1]}</span><b>${f[2]}</b></div><span class="pg">${f[3]}</span></div>`).join('')}</div></div>
+ </div></div></div>
+<div class="v" id="chat" ${D} style="background:#FBFAF7"><div class="sky" style="position:absolute;top:0;left:0;right:0;height:150px"></div><div style="position:absolute;top:42px;inset-inline-start:20px">${badge(26)}</div><div style="position:absolute;top:72px;inset-inline:20px;color:#fff;font:500 28px/34px Rubik">Nova</div>
+ <div class="panel" style="top:122px;display:flex;flex-direction:column;gap:20px;padding-top:26px">
+  <div class="a" id="m0">${badge(28)}<div><span>${T.th}<span class="n">1</span></span><span class="src"><span class="mut" style="font-size:11px">1</span>${ic(I.doc,14)}${T.s2}</span><span class="row" style="gap:8px"><span class="chip">${T.more}</span><span class="chip" id="vchip">${T.voice}</span></span></div></div>
+  <div class="q" id="m1">${T.q}</div>
+  <div class="a" id="m2">${badge(28)}<div><span>${words(T.an.slice(0,T.an.lastIndexOf(' ')))}<span class="w" style="white-space:nowrap">${T.an.slice(T.an.lastIndexOf(' ')+1)}<span class="n">1</span></span></span><span class="src w"><span class="mut" style="font-size:11px">1</span>${ic(I.doc,14)}${T.s1}</span></div></div>
+ </div></div>
+<div class="v sky" id="call" ${D}><div style="position:absolute;top:44px;left:0;right:0;display:flex;justify-content:center"><span style="background:#D9776A;color:#fff;border-radius:99px;padding:9px 20px;font:500 15px Rubik">${T.end}</span></div>
+ <div style="position:absolute;top:92px;left:8px;width:344px;height:344px">${LQ.LIQUID_LAYERS.map((l,i)=>`<svg id="lq${i}" width="344" height="344" viewBox="0 0 344 344" style="position:absolute;inset:0"><defs><radialGradient id="rg${i}"><stop offset=".45" stop-color="#E8437E" stop-opacity="0"/><stop offset="1" stop-color="#FF7FA9" stop-opacity=".4"/></radialGradient></defs><path d="${LQ.layerPath(l)}" fill="none" stroke="#FF7FA9" stroke-width="9" stroke-opacity=".1"/><path d="${LQ.layerPath(l)}" fill="url(#rg${i})" fill-opacity=".35" stroke="#FF7FA9" stroke-width="1.5"/></svg>`).join('')}<div style="position:absolute;left:107px;top:107px">${badge(130)}</div></div>
+ <div style="position:absolute;top:428px;left:0;right:0;text-align:center;color:#fff"><div id="tm" style="font:500 22px/28px Rubik;direction:ltr">0:04</div><div style="position:relative;font-size:17px;line-height:26px;height:26px"><span id="stL" style="position:absolute;inset:0">${T.listen}</span><span id="stS" style="position:absolute;inset:0">${T.speak}</span></div></div></div>
+<div class="v" id="lockv" style="background:radial-gradient(circle at 70% 80%,rgba(214,150,96,.4),transparent 50%),linear-gradient(#20222E,#3b3744 60%,#1b1b22)" ${D}><div style="position:absolute;top:86px;left:0;right:0;text-align:center;color:#fff"><div style="font-size:16px">${T.day}</div><div style="font:500 74px/88px Rubik;direction:ltr">9:00</div></div>
+ <div id="note" style="position:absolute;top:262px;left:14px;right:14px;background:rgba(255,255,255,.97);border-radius:22px;padding:14px 16px;display:flex;gap:12px;align-items:center"><span style="width:44px;height:44px;border-radius:12px;background:#111114;display:grid;place-items:center;flex:none">${badge(36)}</span><div style="flex:1"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font:500 15px Rubik">Nova</b><span class="mut">${T.now}</span></div><div style="font-size:16px;line-height:22px">${T.rem}</div></div></div></div>
+</div></div></div>
+<div class="sub u" id="su" ${D}><small>${T.you}</small>${T.uq}</div><div class="sub nv" id="sn" ${D}><small>${T.nova}</small>${T.na}</div><div id="tap"></div>
+<div id="end" ${D}><div id="elogo">${badge(104)}</div><h1>${T.e1}</h1><p>${T.e2}</p><p style="font:500 19px Rubik;color:#fff" dir="ltr">hi-nova.com</p></div>`;
+const $=i=>document.getElementById(i),cl=x=>Math.max(0,Math.min(1,x)),ez=x=>{x=cl(x);return 1-Math.pow(1-x,3)},p=(t,a,d)=>ez((t-a)/d),inn=(t,a,b,d=.35)=>Math.min(p(t,a,d),1-p(t,b,d));
+const C=[[.15,4.9],[5.2,11.3],[11.6,15],[15.3,21.9],[22.2,29.3],[29.6,34.2]];
+const DUR=38;window.DUR=DUR;
+// The call's voice: silent, the person, Nova; the app's own spring drives the rings.
+const level=t=>t>23.1&&t<25?.28+.25*Math.abs(Math.sin(t*7.3)):t>25.6&&t<29.2?.45+.55*Math.abs(Math.sin(t*6.1)*Math.cos(t*2.3)):0;
+const M=[];{const m={...LQ.RESTING};for(let i=0;i<=DUR*60;i++){const t=i/60;if(t>=22)LQ.stepVoiceMotion(m,level(t),1000/60,t<25.3?.55:1);M.push([m.energy,m.clock])}}
+function center(id){const r=$(id).getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]}
+window.seek=t=>{
+ C.forEach(([a,b],i)=>{const o=inn(t,a,b,.4);$('cap'+i).style.opacity=o;$('cap'+i).style.transform=`translateY(${(1-p(t,a,.5))*12}px)`});
+ $('phone').style.transform=`translateY(${(1-p(t,0,.9))*90}px)`;$('phone').style.opacity=p(t,0,.4);
+ $('splash').style.opacity=1-p(t,1.5,.5);$('splogo').style.transform=`scale(${.8+.2*p(t,.2,.9)})`;
+ $('doc').style.opacity=t<15.7?1:0;
+ $('spin').style.transform=`rotate(${t*320}deg)`;
+ $('rd').style.opacity=1-p(t,4.9,.35);$('t0').style.opacity=1-p(t,4.9,.3);$('t1').style.opacity=p(t,5.1,.4);
+ const tc=p(t,11.8,.6);$('an').style.opacity=p(t,5.2,.4);
+ $('ring').style.strokeDashoffset=188.5*(1-.985*p(t,5.4,1.3));
+ for(let i=0;i<4;i++){const f=p(t,6.5+i*.55,.45);$('f'+i).style.opacity=f;$('f'+i).style.transform=`translateY(${(1-f)*14}px)`}
+ $('scroll').style.transform=`translateY(${-96*(ez((t-7.9)/1.2)-ez((t-11.1)/.7))}px)`;
+ $('an').style.transform=`translateY(${tc*200}px)`;const to=p(t,12.1,.45);$('tc').style.opacity=to;$('tc').style.transform=`scale(${.95+.05*to})`;
+ $('chat').style.opacity=t<22.7?p(t,15.2,.4):0;
+ $('m0').style.opacity=p(t,15.5,.4);$('m1').style.opacity=p(t,17.6,.3);$('m1').style.transform=`translateY(${(1-p(t,17.6,.35))*16}px)`;$('m2').style.opacity=p(t,18.4,.3);
+ document.querySelectorAll('#m2 .w').forEach((w,i)=>w.style.opacity=p(t,18.7+i*.14,.2));
+ $('call').style.opacity=t<30?p(t,22.2,.4):0;
+ const m=M[Math.min(M.length-1,Math.round(t*60))];LQ.LIQUID_LAYERS.forEach((l,i)=>{const s=LQ.layerStyle(l,m[0],m[1]);$('lq'+i).style.transform=`rotate(${s.rotate}deg) scale(${s.scaleX},${s.scaleY})`;$('lq'+i).style.opacity=s.opacity});
+ $('tm').textContent='0:0'+Math.max(0,Math.min(9,Math.floor(t-22.3)));$('stS').style.opacity=t>25.4?1:0;$('stL').style.opacity=t>25.4?0:1;
+ $('su').style.opacity=inn(t,23,25.3,.3);$('sn').style.opacity=inn(t,25.5,29.4,.3);
+ $('lockv').style.opacity=p(t,29.5,.4);const n=p(t,30.4,.55);$('note').style.opacity=n;$('note').style.transform=`translateY(${(1-n)*-40}px)`;$('clock').style.opacity=t>29.7?0:1;
+ $('end').style.opacity=p(t,34.3,.5);$('elogo').style.transform=`scale(${.8+.2*p(t,34.3,.8)})`;
+ let k=null;for(const[at,id]of[[14.5,'openb'],[21.5,'vchip']])if(t>at-.45&&t<at+.45)k=[at,id];
+ if(k){const[x,y]=center(k[1]);$('tap').style.left=x+'px';$('tap').style.top=y+'px';$('tap').style.opacity=1-Math.abs(t-k[0])/.45;$('tap').style.transform=`scale(${1.5-.6*cl((t-k[0]+.45)/.45)})`}else $('tap').style.opacity=0;
+};seek(+(new URLSearchParams(location.search).get('t')||0));
+</script></body></html>

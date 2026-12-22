@@ -173,8 +173,8 @@ def cta(small: bool = False) -> str:
 def iphone_line() -> str:
     subject = "Nova%20iPhone"  # the email link is the fallback without script
     mail = f"mailto:{html.escape(CONTACT) if CONTACT else 'contact@hi-nova.com'}?subject={subject}"
-    return (f'<small data-l="he">יש לכם iPhone? <a href="{mail}" data-access-open>הצטרפו לרשימת ההמתנה</a></small>'
-            f'<small data-l="en">On iPhone? <a href="{mail}" data-access-open>Join the waiting list</a></small>')
+    return (f'<small class="iphone" data-l="he">נובה כעת בתקופת הרצה ופועלת רק על אנדרואיד! אנחנו יודעים. מבאס. יש לכם אייפון? לא שכחנו אתכם. <a href="{mail}" data-access-open>הצטרפו לרשימת ההמתנה</a> ונודיע לכם כשהאפליקציה תהיה זמינה!</small>'
+            f'<small class="iphone" data-l="en">Nova is in a trial period and works only on Android for now! We know. Bummer. Have an iPhone? We haven&#39;t forgotten you. <a href="{mail}" data-access-open>Join the waiting list</a> and we&#39;ll tell you when the app is ready!</small>')
 
 # The hero conversation: questions across different documents, each answer with its source.
 CHAT = {
