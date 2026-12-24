@@ -1,0 +1,5 @@
+const {chromium}=require(process.env.PLAYWRIGHT_CORE || 'playwright-core');const fs=require('fs');
+const [,,out,qs,maxs='50']=process.argv;(async()=>{const b=await chromium.launch({channel:'chrome',args:['--use-angle=metal','--ignore-gpu-blocklist','--force_high_performance_gpu']});const p=await b.newPage({viewport:{width:1600,height:1400}});
+p.on('console',m=>/error|warn/i.test(m.type())&&!/404/.test(m.text())&&console.log(m.text().slice(0,300)));p.on('pageerror',e=>{console.log('ERR',e.message.slice(0,400));process.exit(1)});
+await p.goto('http://127.0.0.1:8961/scenes.html?'+qs);const t=Date.now();let s={};while(Date.now()-t<maxs*1000){await new Promise(r=>setTimeout(r,1500));s=await p.evaluate(()=>({s:window.st&&st.s,d:window.done,e:window.err}));if(s.d||s.e)break}
+console.log(out,JSON.stringify(s),((Date.now()-t)/1000).toFixed(0)+'s');const d=await p.evaluate(()=>(document.querySelector('#out')||document.querySelector('canvas'))?.toDataURL('image/png'));if(d)fs.writeFileSync(out,Buffer.from(d.split(',')[1],'base64'));process.exit(0)})()
