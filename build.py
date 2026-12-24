@@ -9,11 +9,14 @@ SRC = ROOT / "src"
 
 CONTACT = os.environ.get("NOVA_CONTACT", "hi@hi-nova.com")  # forwards (ImprovMX) to Nova's Gmail (owner, 2026-11-14)
 OPERATOR = os.environ.get("NOVA_OPERATOR", "Oren Lugashi")  # operates Nova; the Google developer account name (owner, 2026-11-14)
-# The app's signing certificates (SHA-256). EAS's key signs the sideloaded APK and uploads to Play; add Google
-# Play's app-signing key here once Play Console shows it (Setup → App signing).
+# The app's signing certificates (SHA-256): EAS's key (the sideloaded APK, uploads to Play) and Google Play's
+# app-signing keys. The server's WEBAUTHN_ORIGINS holds the same keys; change both together.
 SIGNING_CERTS = ["75:89:65:B2:6A:42:CF:59:F4:B9:E7:99:EB:9B:54:D6:38:2F:83:24:17:6D:CF:08:AC:1A:D2:A6:3C:A3:32:9D",
                  # Google Play's app-signing key (read from Play's signed universal APK, 2026-11-18)
-                 "76:25:0F:71:86:C4:5E:DC:B5:D9:67:B7:C6:93:78:D0:22:20:F1:7D:FC:E8:A9:D9:CB:9A:CA:D9:4D:74:9D:BA"]
+                 "76:25:0F:71:86:C4:5E:DC:B5:D9:67:B7:C6:93:78:D0:22:20:F1:7D:FC:E8:A9:D9:CB:9A:CA:D9:4D:74:9D:BA",
+                 # Play signs with three keys (Play Console, owner, 2026-12-24)
+                 "37:3D:39:38:57:A7:AD:D8:7F:72:E9:4F:27:EC:0B:D5:D4:E4:0A:B8:AF:85:68:8C:69:60:FC:B8:8B:96:F0:CB",
+                 "E9:3C:E8:D4:6E:52:E6:A5:5D:63:0E:A8:7A:37:24:40:79:0E:5B:9A:B2:6D:5B:D6:B2:69:1D:B9:9B:2F:29:44"]
 # Google Analytics 4 (owner, 2026-11-15). Empty: no analytics anywhere, and the policy says nothing about it.
 GA_ID = os.environ.get("NOVA_GA_ID", "G-7MWNCDS4FL")  # property hi-nova.com, web stream (owner, 2026-11-15)
 WHATSAPP = os.environ.get("NOVA_WHATSAPP", "https://chat.whatsapp.com/GicdUQKgHyyL1c5hftEtMw")  # the testers' WhatsApp group (owner, 2026-11-14)
