@@ -17,6 +17,8 @@ SIGNING_CERTS = ["75:89:65:B2:6A:42:CF:59:F4:B9:E7:99:EB:9B:54:D6:38:2F:83:24:17
                  # Play signs with three keys (Play Console, owner, 2026-12-24)
                  "37:3D:39:38:57:A7:AD:D8:7F:72:E9:4F:27:EC:0B:D5:D4:E4:0A:B8:AF:85:68:8C:69:60:FC:B8:8B:96:F0:CB",
                  "E9:3C:E8:D4:6E:52:E6:A5:5D:63:0E:A8:7A:37:24:40:79:0E:5B:9A:B2:6D:5B:D6:B2:69:1D:B9:9B:2F:29:44"]
+# The iPhone app: Apple team ID and bundle ID.
+IOS_APP = "SQ5XU79PGX.com.hinova.app"
 # Google Analytics 4 (owner, 2026-11-15). Empty: no analytics anywhere, and the policy says nothing about it.
 GA_ID = os.environ.get("NOVA_GA_ID", "G-7MWNCDS4FL")  # property hi-nova.com, web stream (owner, 2026-11-15)
 # Nova on Google Play (public launch, 2026-12). The page must answer before this goes live: until then it is a 404.
@@ -457,6 +459,11 @@ def main() -> None:
         "relation": ["delegate_permission/common.handle_all_urls", "delegate_permission/common.get_login_creds"],
         "target": {"namespace": "android_app", "package_name": "com.hinova.app", "sha256_cert_fingerprints": SIGNING_CERTS},
     }], indent=2) + "\n")
+    # The same for the iPhone. No file extension: Apple asks for exactly this name.
+    (wk / "apple-app-site-association").write_text(json.dumps({
+        "applinks": {"details": [{"appIDs": [IOS_APP], "components": [{"/": "/invite/*", "comment": "invite links"}]}]},
+        "webcredentials": {"apps": [IOS_APP]},
+    }, indent=2) + "\n")
     (site / "favicon.svg").write_text(FAVICON)
     (site / "og.jpg").write_bytes((SRC / "og.jpg").read_bytes())  # the link-preview card
     # The app's screens (sample data) and the short clip, for "Nova, up close". Emptied first: nothing stale is served.
