@@ -1,0 +1,22 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "SQ5XU79PGX.com.hinova.app"
+        ],
+        "components": [
+          {
+            "/": "/invite/*",
+            "comment": "invite links"
+          }
+        ]
+      }
+    ]
+  },
+  "webcredentials": {
+    "apps": [
+      "SQ5XU79PGX.com.hinova.app"
+    ]
+  }
+}

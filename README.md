@@ -1,6 +1,6 @@
 # hi-nova.com
 
-Nova's public site: the one-screen homepage, "More about Nova", the privacy policy, an invite-link fallback (404), and `/.well-known/assetlinks.json`, which tells Android that hi-nova.com and the Nova app belong together (invite links open the app; passkeys work).
+Nova's public site: the one-screen homepage, "More about Nova", the privacy policy, an invite-link fallback (404), and two files in `/.well-known/`, `assetlinks.json` (Android) and `apple-app-site-association` (iPhone), which say that hi-nova.com and the Nova app belong together (invite links open the app; passkeys work).
 
 - Edit `src/` (page bodies, `style.css`, and `story.css` / `story.js` for the homepage), then run `python3 build.py`. It writes `docs/`, which GitHub Pages serves at hi-nova.com.
 - The app's signing certificates for `assetlinks.json` are `SIGNING_CERTS` in `build.py`. Add Google Play's app-signing key there once Play Console shows it.
