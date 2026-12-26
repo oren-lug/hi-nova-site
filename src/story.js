@@ -2,7 +2,7 @@
 var D=document,W=window,root=D.documentElement;root.classList.add('js');
 var secs=[].slice.call(D.querySelectorAll('section')),L=secs.length-1,dots=D.querySelector('.dots'),nextB=D.getElementById('next');
 var calm=W.matchMedia('(prefers-reduced-motion: reduce)').matches,small=W.matchMedia('(max-width:820px)').matches,q=new URLSearchParams(location.search);
-var clips=[].slice.call(D.querySelectorAll('.clip')),dlg=D.getElementById('story'),VI=2,paused=calm;
+var clips=[].slice.call(D.querySelectorAll('.clip')),dlg=D.getElementById('story'),VI=1,paused=calm;
 function lang(){return root.getAttribute('data-lang')==='en'?'en':'he'}
 function modal(){return !!D.querySelector('dialog[open]')}
 var debug=q.has('debug');
@@ -76,5 +76,5 @@ function text(){for(var i=0;i<=L;i++){var d=i-cur,o=Math.max(0,1-Math.abs(d)*2.3
 function draw(time){gl.uniform1f(U.time,calm?0:time%1000);gl.uniform1f(U.go,cur);var A=shots[Math.floor(cur)],B=shots[Math.ceil(cur)],m=cur%1,g=function(s,i){return +(small?s.dataset.p:s.dataset.w).split(',')[i]},fx=g(A,0)*(1-m)+g(B,0)*m,fy=g(A,1)*(1-m)+g(B,1)*m;gl.uniform2f(U.foc,fx/50-1,1-fy/50);gl.uniform1f(U.asp,innerWidth/innerHeight);gl.uniform1f(U.sz,(small?5:6)*dpr);gl.uniform2f(U.ptr,px,-py);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.POINTS,0,count);draws++}
 if(debug)W.__nova={go:go,jump:function(v){cur=target=v;vel=0;shown=false;mark();wake()},log:log,state:function(){return{cur:cur,tier:tier,count:count,dpr:dpr,draws:draws,gl:!!gl}}};
 if(gl){gl.clearColor(0,0,0,0);setup();cv.addEventListener('webglcontextlost',function(e){e.preventDefault();gl_=gl;gl=null});var gl_;cv.addEventListener('webglcontextrestored',function(){gl=gl_;setup()})}
-size();mark();function place(){var h={'#film':2,'#action':2,'#trust':6,'#join':7}[location.hash];if(h!==undefined){target=cur=h;vel=0;shown=false;mark();wake()}}place();W.addEventListener('hashchange',place);text();wake();
+size();mark();function place(){var h={'#film':1,'#action':1,'#trust':6,'#join':7}[location.hash];if(h!==undefined){target=cur=h;vel=0;shown=false;mark();wake()}}place();W.addEventListener('hashchange',place);text();wake();
 })();
