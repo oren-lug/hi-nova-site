@@ -21,6 +21,15 @@ D.getElementById('why').onclick=function(){dlg.showModal()};dlg.addEventListener
 D.addEventListener('click',function(e){var a=e.target.closest('[data-go]');if(a){e.preventDefault();go(+a.dataset.go)}});
 nextB.onclick=function(){go(Math.round(target)+1)};
 D.addEventListener('keydown',function(e){if(modal())return;var k=e.key,i=Math.round(target);if(k==='ArrowDown'||k==='PageDown'||(k===' '&&!/^(BUTTON|A|INPUT)$/.test(e.target.tagName)))go(i+1);else if(k==='ArrowUp'||k==='PageUp')go(i-1);else if(k==='Home')go(0);else if(k==='End')go(L);else return;e.preventDefault()});
+// The voice screen's chat starts from empty each time the screen opens and goes round its messages.
+var ask=D.getElementById('ask'),chat=D.getElementById('chat'),msgs=[].slice.call(chat.children),inView=[],turn=0,chatT=0;
+function say(){var m=msgs[turn%msgs.length];chat.appendChild(m);m.classList.remove('old','gone');m.classList.add('sent');inView.push(m);if(inView.length>4)inView.shift().classList.remove('sent');
+ var n=inView.length;if(n>2)inView[n-3].classList.add('old');if(n>3)inView[n-4].classList.add('gone');
+ var up=m.offsetHeight+12;inView.forEach(function(e){e.style.transition='none';e.style.transform='translateY('+up+'px)'});m.style.opacity=0;void m.offsetHeight;inView.forEach(function(e){e.style.transition=e.style.transform=''});m.style.opacity='';
+ turn++;chatT=setTimeout(say,turn%2?2300:3900)}
+function hush(){msgs.forEach(function(m){m.classList.remove('sent','old','gone');chat.appendChild(m)});inView=[];turn=0}
+if(!calm){hush();new MutationObserver(function(){var on=ask.classList.contains('on');if(on&&!chatT)chatT=setTimeout(say,600);else if(!on&&chatT){clearTimeout(chatT);chatT=0;hush()}}).observe(ask,{attributes:true,attributeFilter:['class']})}
+
 // One gesture, one scene: a trackpad keeps sending wheel events long after the fingers stop.
 var lastW=0,lastStep=0,lastAbs=0;
 W.addEventListener('wheel',function(e){if(e.ctrlKey||modal())return;e.preventDefault();var n=performance.now(),a=Math.abs(e.deltaY);if(a<3)return;
