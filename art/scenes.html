@@ -35,11 +35,6 @@ const plate=(src,w,h)=>{const c=document.createElement('canvas');c.width=w;c.hei
 const plates=[0,1,2,3,4,5].map(k=>plate(print(k).image,300,424));
 function bend(x,y,d,bx,by,tw,rip){let z=0,Y=y,X=x;if(by){const r=1/by,a=y*by;Y=Math.sin(a)*(r-d);z=r-(r-d)*Math.cos(a)}else z=d;if(bx){const r=1/bx,a=x*bx;X=Math.sin(a)*(r-d);z+=r-r*Math.cos(a)}
  const a=tw*Y,c=Math.cos(a),s=Math.sin(a),x2=X*c-z*s,z2=X*s+z*c;return[x2,Y,z2+rip*Math.sin(x*9+y*4)*Math.cos(y*7)]}
-function policy(){const c=document.createElement('canvas');c.width=1086;c.height=1536;const x=c.getContext('2d');x.scale(1.5,1.5);x.direction='rtl';x.textAlign='right';x.fillStyle='#fbf7f0';x.fillRect(0,0,724,1024);
- x.fillStyle='#d8587f';x.fillRect(0,0,724,138);x.fillStyle='#ffffff';x.font='700 60px Rubik';x.fillText('אחריות למקרר',668,92);const I='#2a2633';
- const row=(y,a,b)=>{x.fillStyle='#8f8a98';x.font='400 27px Heebo';x.fillText(a,668,y);x.fillStyle=I;x.font='600 35px Heebo';x.fillText(b,668,y+42);x.fillStyle='#8f8a98';x.fillRect(56,y+62,612,2)};
- row(196,'מוצר','מקרר');row(300,'תאריך הקנייה','03.05.2025');x.fillStyle='#ffe2a8';x.fillRect(250,378,434,108);x.fillStyle=I;x.font='600 30px Heebo';x.fillText('בתוקף עד',664,414);x.font='700 52px Rubik';x.fillText('02.05.2027',664,466);
- row(536,'ביקור טכנאי','כלול');row(640,'חלקי חילוף','כלולים');row(744,'מדחס','10 שנות אחריות');x.fillStyle='#8f8a98';for(let i=0;i<4;i++)x.fillRect(i===3?300:56,852+i*30,i===3?368:612,8);return c}
 function lease(){const c=document.createElement('canvas');c.width=1086;c.height=1536;const x=c.getContext('2d');x.scale(1.5,1.5);x.direction='rtl';x.textAlign='right';x.fillStyle='#fffdf8';x.fillRect(0,0,724,1024);const I='#2a2633';x.fillStyle=I;x.font='700 58px Rubik';x.fillText('חוזה שכירות',668,104);x.fillStyle='#d8587f';x.fillRect(500,128,168,8);
  const ln=(y,w)=>{x.fillStyle='#8f8a98';x.fillRect(668-w,y,w,8)};let y=190;[600,612,590,380].forEach(w=>{ln(y,w);y+=28});y+=22;[612,596,430].forEach(w=>{ln(y,w);y+=28});y+=16;
  x.fillStyle='#ffe2a8';x.fillRect(56,y,628,122);x.fillStyle=I;x.font='600 37px Heebo';x.fillText('אפשר להאריך בשנה נוספת,',664,y+50);x.fillText('בהודעה של 60 יום מראש',664,y+98);y+=160;[612,580,600,340].forEach(w=>{ln(y,w);y+=28});y+=22;[600,612,250].forEach(w=>{ln(y,w);y+=28});x.fillStyle=I;x.fillRect(80,940,220,3);x.fillRect(440,940,220,3);return c}
@@ -62,7 +57,7 @@ const env=new GradientEquirectTexture();env.topColor.set('#2a1238');env.bottomCo
 const cam=new PhysicalCamera(+q.get('fov')||36,W/H,.05,100);
 const ph=H>W,name=q.get('s')||'storm';
 // where the object sits in each scene; the text takes the other side
-const [cx,cy]={storm:ph?[0,1.35]:[0,1.02],doc:ph?[0,.95]:[1.75,0],thought:ph?[0,-1.38]:[-1.75,-.1],voice:ph?[0,1.35]:[0,.75],bell:ph?[0,1.25]:[1.75,.05],vault:ph?[0,1.3]:[-1.75,0],stack:ph?[0,-1.5]:[0,-1.3],sprite:[0,0]}[name];
+const [cx,cy]={storm:ph?[0,1.35]:[0,1.02],share:ph?[0,1.3]:[1.75,0],thought:ph?[0,-1.38]:[-1.75,-.1],voice:ph?[0,1.35]:[0,.75],bell:ph?[0,1.25]:[1.75,.05],vault:ph?[0,1.3]:[-1.75,0],stack:ph?[0,-1.5]:[0,-1.3],sprite:[0,0]}[name];
 window.focus2=[.5+cx/(ph?3.1:7.9),.5-cy/(ph?6.2:4.9)];
 function some(L){L.forEach((p,i)=>paper([p[0],p[1],p[2]],[p[4]??rr(-.5,.5),p[5]??rr(-.6,.6),p[3]],p[6]??.8,i+(p[7]??0)))}
 function rig(k=1){light([4.5,4.5,5],[cx,cy,0],4,4,'#fff3ee',6.5*k);light([-6,-3.2,3.5],[cx,cy,0],3,5,'#ffc9a4',3.6*k);light([-1,5.5,-5],[cx,cy,-1],7,3,'#a99ad6',7*k)}
@@ -73,8 +68,15 @@ const scenes={
  sprite(){const k=+q.get('k')||0;S.background=null;paper([0,0,0],[[.35,-.5,.35],[-.45,.55,-.5],[.6,.2,1.0]][k],1.5,[0,3,2][k],[{bx:1.2,by:.6,tw:.4},{bx:-1.1,by:.8,tw:-.45},{bx:.8,by:-1.1,tw:.5}][k]);light([3,3,5],[0,0,0],4,4,'#fff0ea',7);light([0,4,-4],[0,0,0],6,3,'#a99ad6',8);cam.fov=24;window.nopost=1},
  storm(){heart([cx,cy,0],[.1,.38,-.06],ph?.72:.66);
   some(ph?[[-1.45,2.75,-.6,.5],[1.5,2.55,-1,-.45],[-1.75,.75,-.8,-.3],[1.7,.55,-.3,.35],[.2,3.6,-2,.2],[-1.9,-.9,-2.4,.8],[2.1,-1.2,-2.6,-.7]]:[[-2.35,1.55,-.7,.45],[2.3,1.6,-1,-.4],[-3.3,.1,-.4,-.35],[3.35,.05,-.6,.4],[-2.6,-1.55,-1.6,.8],[2.75,-1.65,-1.3,-.75],[-4.5,1.7,-2.2,.2],[4.6,1.6,-2.4,-.9],[-4.4,-1.6,-1.2,.3],[4.4,-1.5,-2,.6]]);rig();glow(cx,cy,.95,'#ff8fb0',7)},
- doc(){const w=ph?2.05:2.4,g=paper([cx,cy-.02,0],[-.08,ph?.3:-.36,ph?.05:-.05],w,0,{bx:.45,by:-.3,tw:.08,rip:.004,plate:plate(policy(),724,1024),hot:'#ffe2a8'});
-  const l=hexShape(.92),h=hexShape(.8);l.holes.push(h);const e=new T.ExtrudeGeometry(l,{depth:.08,bevelEnabled:true,bevelThickness:.045,bevelSize:.04,bevelSegments:6,curveSegments:12}),L=new T.Group;L.add(new T.Mesh(e,pink({emissiveIntensity:.18})));L.scale.setScalar((ph?.98:.92)/w);L.position.set(ph?.2:.235,.1,ph?.13:.2);L.rotation.z=.1;g.add(L);some(far.slice(0,ph?3:3));rig(.95)},
+ share(){const k=ph?.78:.98,G=new T.Group,rrct=(w,h,r)=>{const s=new T.Shape;s.moveTo(-w+r,-h);s.lineTo(w-r,-h);s.quadraticCurveTo(w,-h,w,-h+r);s.lineTo(w,h-r);s.quadraticCurveTo(w,h,w-r,h);s.lineTo(-w+r,h);s.quadraticCurveTo(-w,h,-w,h-r);s.lineTo(-w,-h+r);s.quadraticCurveTo(-w,-h,-w+r,-h);return s},
+   slab=(w,h,r,d,m)=>{const e=new T.ExtrudeGeometry(rrct(w,h,r),{depth:d,bevelEnabled:true,bevelThickness:.04,bevelSize:.035,bevelSegments:6,curveSegments:12});return new T.Mesh(e,m)};
+  const back=pink({color:'#c2557f',roughness:.4}),b=slab(1.18,.82,.14,.07,back);b.position.z=-.2;G.add(b);const tab=slab(.44,.16,.08,.07,back);tab.position.set(.66,.86,-.2);G.add(tab);
+  [[-.3,.24,-.06,.13,4],[.32,.3,.01,-.12,0],[.02,.22,.09,.02,1]].forEach(([x,y,z,t,n])=>{const m=paper([0,0,0],[0,0,0],1.22,n,{bx:.3,by:.15,tw:.04,rip:.004});S.remove(m);m.position.set(x,y,z);m.rotation.set(0,0,t);G.add(m)});
+  const f=slab(1.2,.56,.14,.05,pink({emissiveIntensity:.16}));f.position.set(0,-.3,.24);f.rotation.x=.1;G.add(f);
+  const mk=heart([0,0,0],[.02,0,0],.24);S.remove(mk);mk.position.set(0,-.3,.46);G.add(mk);
+  const person=(x,y,z,m)=>{const P=new T.Group,hd=new T.Mesh(new T.SphereGeometry(.19,48,32),m);hd.position.y=.43;const bd=new T.Mesh(new T.SphereGeometry(.34,48,24,0,Math.PI*2,0,Math.PI/2),m);const bt=new T.Mesh(new T.CircleGeometry(.34,48),m);bt.rotation.x=Math.PI/2;P.add(hd,bd,bt);P.position.set(x,y,z);P.rotation.x=.12;G.add(P)};
+  person(-1.12,-1.14,.62,gold());person(1.12,-1.14,.62,pink({emissiveIntensity:.2}));
+  G.scale.setScalar(k);G.position.set(cx,cy,0);G.rotation.set(.06,ph?.16:-.3,ph?.03:-.04);S.add(G);some(far.slice(0,3));rig(1);glow(cx,cy+.9,1.4,'#ffd9e4',3);glow(cx-1.6,cy-.6,1.8,'#ffe3c8',5)},
  thought(){paper([cx,cy,0],[-.42,ph?-.18:.34,ph?-.06:.09],ph?2.0:2.75,1,{bx:.55,by:.42,tw:.1,rip:.004,plate:plate(lease(),724,1024),hot:'#ffe2a8'});some(far.slice(1,3));rig(.72);glow(cx+.1,cy+.35,.95,'#ffc26e',3.2)},
  voice(){const k=ph?.78:.72;heart([cx,cy,0],[.05,.22,0],.5*k);const G=new T.Group;[[1.02,.022,.9,.0],[1.4,.016,.6,1.1],[1.78,.011,.4,2.3]].forEach(([R0,t,e,o])=>{const P=[];for(let i=0;i<72;i++){const a=i/72*Math.PI*2,r0=R0*k*(1+.055*Math.sin(a*3+o)+.035*Math.sin(a*5-o*2));P.push(new T.Vector3(Math.cos(a)*r0,Math.sin(a)*r0,.12*Math.sin(a*2+o)))}G.add(new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(P,true),260,t,12,true),new T.MeshStandardMaterial({color:'#e8638f',roughness:.3,emissive:'#ff6f9f',emissiveIntensity:e*1.5})))});G.position.set(cx,cy,0);G.rotation.set(-.12,.2,0);S.add(G);some(far.slice(0,ph?2:2));rig(.8);glow(cx,cy,.9,'#ff8fb0',3)},
  bell(){const G=new T.Group,p=[[0,1],[.12,.99],[.3,.93],[.45,.78],[.53,.55],[.57,.25],[.62,-.05],[.72,-.32],[.9,-.52],[.93,-.6],[.88,-.64],[.8,-.62],[.62,-.4],[.5,-.05],[.4,.5],[.2,.8],[0,.86]].map(a=>new T.Vector2(...a));

@@ -229,7 +229,7 @@ SITE = "https://hi-nova.com"
 # "path" is the page's public address; link previews (LinkedIn, WhatsApp, Facebook, X) read the og:/twitter: tags.
 PAGES = {
     "index": {"title": "Nova נובה · העוזרת האישית שלך לניירת", "path": "/",
-              "desc": "מצלמים מסמך, ונובה מזכירה לכם לפני שצריך לחדש ועונה על שאלות עם מקור. Snap a document: Nova reminds you before it's due and answers with sources."},
+              "desc": "הניירת שלכם, סוף סוף מישהי שמבינה אותה: שואלים את נובה ומקבלים תשובה מהמסמכים שלכם, עם המקור. Your paperwork, finally understood: ask Nova and get answers from your documents, with the source."},
     "about": {"title": "עוד על נובה · More about Nova", "path": "/about.html",
               "desc": "מה נובה עושה, איך היא שומרת על המסמכים שלכם ומי מפעיל אותה. What Nova does, how she protects your documents and who runs her."},
     "privacy": {"title": "Nova Privacy Policy", "path": "/privacy.html", "desc": "מדיניות הפרטיות של נובה. Nova's privacy policy."},

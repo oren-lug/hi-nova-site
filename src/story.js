@@ -2,7 +2,7 @@
 var D=document,W=window,root=D.documentElement;root.classList.add('js');
 var secs=[].slice.call(D.querySelectorAll('section')),L=secs.length-1,dots=D.querySelector('.dots'),nextB=D.getElementById('next');
 var calm=W.matchMedia('(prefers-reduced-motion: reduce)').matches,small=W.matchMedia('(max-width:820px)').matches,q=new URLSearchParams(location.search);
-var clips=[].slice.call(D.querySelectorAll('.clip')),dlg=D.getElementById('story'),VI=2,paused=calm;
+var clips=[].slice.call(D.querySelectorAll('.clip')),dlg=D.getElementById('story'),VI=1,paused=calm;
 function lang(){return root.getAttribute('data-lang')==='en'?'en':'he'}
 function modal(){return !!D.querySelector('dialog[open]')}
 var debug=q.has('debug');
@@ -21,6 +21,15 @@ D.getElementById('why').onclick=function(){dlg.showModal()};dlg.addEventListener
 D.addEventListener('click',function(e){var a=e.target.closest('[data-go]');if(a){e.preventDefault();go(+a.dataset.go)}});
 nextB.onclick=function(){go(Math.round(target)+1)};
 D.addEventListener('keydown',function(e){if(modal())return;var k=e.key,i=Math.round(target);if(k==='ArrowDown'||k==='PageDown'||(k===' '&&!/^(BUTTON|A|INPUT)$/.test(e.target.tagName)))go(i+1);else if(k==='ArrowUp'||k==='PageUp')go(i-1);else if(k==='Home')go(0);else if(k==='End')go(L);else return;e.preventDefault()});
+// The voice screen's chat starts from empty each time the screen opens and goes round its messages.
+var ask=D.getElementById('ask'),chat=D.getElementById('chat'),msgs=[].slice.call(chat.children),inView=[],turn=0,chatT=0;
+function say(){var m=msgs[turn%msgs.length];chat.appendChild(m);m.classList.remove('old','gone');m.classList.add('sent');inView.push(m);if(inView.length>4)inView.shift().classList.remove('sent');
+ var n=inView.length;if(n>2)inView[n-3].classList.add('old');if(n>3)inView[n-4].classList.add('gone');
+ var up=m.offsetHeight+12;inView.forEach(function(e){e.style.transition='none';e.style.transform='translateY('+up+'px)'});m.style.opacity=0;void m.offsetHeight;inView.forEach(function(e){e.style.transition=e.style.transform=''});m.style.opacity='';
+ turn++;chatT=setTimeout(say,turn%2?2300:3900)}
+function hush(){msgs.forEach(function(m){m.classList.remove('sent','old','gone');chat.appendChild(m)});inView=[];turn=0}
+if(!calm){hush();new MutationObserver(function(){var on=ask.classList.contains('on');if(on&&!chatT)chatT=setTimeout(say,600);else if(!on&&chatT){clearTimeout(chatT);chatT=0;hush()}}).observe(ask,{attributes:true,attributeFilter:['class']})}
+
 // One gesture, one scene: a trackpad keeps sending wheel events long after the fingers stop.
 var lastW=0,lastStep=0,lastAbs=0;
 W.addEventListener('wheel',function(e){if(e.ctrlKey||modal())return;e.preventDefault();var n=performance.now(),a=Math.abs(e.deltaY);if(a<3)return;
@@ -72,9 +81,9 @@ function frame(now){raf=0;var ms=last?now-last:16.7,dt=Math.min(ms,40)/1000;last
  px+=(mx-px)*.06;py+=(my-py)*.06;var tilt=Math.abs(mx-px)+Math.abs(my-py)>.002;if(moving||tilt||!shown||calm||ready!==shownR){text();art();shown=true;shownR=ready}if(gl&&(moving||calm||++tick%2===0||ty!==null))draw(now/1000);
  if(moving||!still)raf=requestAnimationFrame(frame)}
 var shown=false,shownR=false;
-function text(){for(var i=0;i<=L;i++){var d=i-cur,o=Math.max(0,1-Math.abs(d)*2.3),s=secs[i].style;if(o<=0){if(s.visibility!=='hidden')s.visibility='hidden';continue}if(s.visibility!=='visible')s.visibility='visible';for(var k=0;k<parts[i].length;k++){var e=parts[i][k][0].style;e.opacity=o;e.transform='translate3d(0,'+(d*parts[i][k][1]*2.2).toFixed(1)+'px,0)'}}}
+function text(){for(var i=0;i<=L;i++){var d=i-cur,o=Math.max(0,1-Math.abs(d)*2.3),s=secs[i].style;if(o<=0){if(s.visibility!=='hidden'){s.visibility='hidden';secs[i].classList.remove('on')}continue}if(s.visibility!=='visible')s.visibility='visible';if(o>.6)secs[i].classList.add('on');for(var k=0;k<parts[i].length;k++){var e=parts[i][k][0].style;e.opacity=o;e.transform='translate3d(0,'+(d*parts[i][k][1]*2.2).toFixed(1)+'px,0)'}}}
 function draw(time){gl.uniform1f(U.time,calm?0:time%1000);gl.uniform1f(U.go,cur);var A=shots[Math.floor(cur)],B=shots[Math.ceil(cur)],m=cur%1,g=function(s,i){return +(small?s.dataset.p:s.dataset.w).split(',')[i]},fx=g(A,0)*(1-m)+g(B,0)*m,fy=g(A,1)*(1-m)+g(B,1)*m;gl.uniform2f(U.foc,fx/50-1,1-fy/50);gl.uniform1f(U.asp,innerWidth/innerHeight);gl.uniform1f(U.sz,(small?5:6)*dpr);gl.uniform2f(U.ptr,px,-py);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.POINTS,0,count);draws++}
 if(debug)W.__nova={go:go,jump:function(v){cur=target=v;vel=0;shown=false;mark();wake()},log:log,state:function(){return{cur:cur,tier:tier,count:count,dpr:dpr,draws:draws,gl:!!gl}}};
 if(gl){gl.clearColor(0,0,0,0);setup();cv.addEventListener('webglcontextlost',function(e){e.preventDefault();gl_=gl;gl=null});var gl_;cv.addEventListener('webglcontextrestored',function(){gl=gl_;setup()})}
-size();mark();function place(){var h={'#film':2,'#action':2,'#trust':6,'#join':7}[location.hash];if(h!==undefined){target=cur=h;vel=0;shown=false;mark();wake()}}place();W.addEventListener('hashchange',place);text();wake();
+size();mark();function place(){var h={'#film':1,'#action':1,'#trust':6,'#join':7}[location.hash];if(h!==undefined){target=cur=h;vel=0;shown=false;mark();wake()}}place();W.addEventListener('hashchange',place);text();wake();
 })();
