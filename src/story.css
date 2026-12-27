@@ -145,3 +145,6 @@ bdi{white-space:nowrap}
  .art>.shot:first-of-type img{height:104%;transform:translateY(-3.8%)}.art>.shot:first-of-type i{translate:0 -3.5vh}}
 @media(min-width:821px){[data-lang="en"] .hero .in{width:min(100%,56rem)}}
 @media(max-width:820px) and (min-height:701px){.js section.hero{padding-bottom:max(108px,15vh)}}
+/* The dashed frame around the video. An outline takes no room, so nothing in the layout moves. */
+.film .clip{outline:2px dashed #ff9dbb;outline-offset:8px}.film .clip:focus-visible{outline:3px solid var(--glow);outline-offset:8px}
+@media(max-width:820px){.film .clip,.film .clip:focus-visible{outline-offset:5px}}
