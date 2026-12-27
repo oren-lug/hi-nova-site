@@ -63,7 +63,7 @@ nav.dots{position:fixed;z-index:5;inset-inline-end:clamp(10px,2.4vw,34px);top:50
 :focus-visible{outline:2px solid var(--glow);outline-offset:3px;border-radius:8px}
 #next{position:fixed;z-index:5;bottom:max(18px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:none;align-items:center;gap:8px;background:none;border:0;color:var(--soft);font:500 .92rem var(--h);cursor:pointer;min-height:44px;padding:0 14px}
 .js #next{display:flex} #next svg{width:18px;height:18px}
-@media(min-width:821px){.talk{position:absolute;width:min(25vw,20rem)}.talk.from-q{left:calc(50% + min(19vw,40vh))}.talk.from-a{right:calc(50% + min(19vw,40vh))}.talk.m1{top:15%}.talk.m2{top:22%}.talk.m3{top:33%}.talk.m4{top:40%}.talk.m5{top:51%}.talk.m6{top:58%}}
+@media(min-width:821px){.talk{position:absolute;width:min(25vw,20rem)}.talk.from-q{left:calc(50% + min(19vw,40vh))}.talk.from-a{right:calc(50% + min(19vw,40vh))}.talk.from-q{top:27%}.talk.from-a{top:40%}}
 @media(max-width:820px){
  .shot::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(11,7,17,.94) 30%,rgba(11,7,17,.7) 44%,transparent 56%)}
  .shot.up::after{background:linear-gradient(180deg,rgba(11,7,17,.7) 30%,transparent 50%),linear-gradient(0deg,rgba(11,7,17,.92) 7%,transparent 20%)}.calm-bg::after{display:none}
@@ -148,21 +148,16 @@ bdi{white-space:nowrap}
 /* The dashed frame around the video. An outline takes no room, so nothing in the layout moves. */
 .film .clip{outline:2px dashed #ff9dbb;outline-offset:8px}.film .clip:focus-visible{outline:3px solid var(--glow);outline-offset:8px}
 @media(max-width:820px){.film .clip,.film .clip:focus-visible{outline-offset:5px}}
-/* The voice call: the messages arrive one after another when the screen opens.
-   On a phone there is room for one question and its answer, so each pair takes the place of the one before. */
+/* The voice call: two messages on the screen, a question and an answer. Each new one pushes out the one before in its place.
+   Seven exchanges, 6s each, then round again. --t is the exchange's turn. Without motion only the first pair shows. */
+#ask .more{display:none}
 @media(prefers-reduced-motion:no-preference){
+ .js #ask .more{display:block}
  .js #ask .talk>.card{opacity:0}
- .js #ask.on .talk>.card{animation:say .4s ease-out forwards;animation-delay:var(--in)}
- #ask .m1{--in:.3s}#ask .m2{--in:1.2s}#ask .m3{--in:2.6s}#ask .m4{--in:3.5s}#ask .m5{--in:4.9s}#ask .m6{--in:5.8s}}
-@keyframes say{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-@keyframes unsay{from{opacity:1}to{opacity:0}}
-@media(max-width:820px){
- .js #ask .talk{grid-column:1}.js #ask :is(.m1,.m3,.m5){grid-row:1;align-self:end}.js #ask :is(.m2,.m4,.m6){grid-row:2;align-self:start}.js #ask .in{grid-row:3}}
-@media(max-width:820px) and (prefers-reduced-motion:no-preference){
- #ask .m3{--in:4.1s}#ask .m4{--in:5s}#ask .m5{--in:7.9s}#ask .m6{--in:8.8s}
- #ask .m1,#ask .m2{--out:3.7s}#ask .m3,#ask .m4{--out:7.5s}
- .js #ask.on :is(.m1,.m2,.m3,.m4)>.card{animation:say .4s ease-out forwards,unsay .35s ease-in forwards;animation-delay:var(--in),var(--out)}}
-@media(max-width:820px) and (prefers-reduced-motion:reduce){.js #ask :is(.m3,.m4,.m5,.m6){display:none}}
-/* Short laptop windows: tighter messages, so the last one stays above the headline. */
-@media(min-width:821px) and (max-height:660px){.talk>.card{padding:8px 14px;font-size:.9rem;line-height:1.4}.talk .card small{font-size:.76rem}.talk.m1{top:13%}.talk.m2{top:19%}.talk.m3{top:28%}.talk.m4{top:35%}.talk.m5{top:43%}.talk.m6{top:51%}}
-@media(min-width:821px) and (max-width:1000px){.talk>.card{padding:7px 12px;font-size:.84rem;line-height:1.35}.talk .card small{font-size:.72rem}.talk.m1{top:12%}.talk.m2{top:18%}.talk.m3{top:27%}.talk.m4{top:33%}.talk.m5{top:42%}.talk.m6{top:49%}}
+ .js #ask.on .talk>.card{animation:42s linear calc(var(--t)*6s + var(--in)) infinite}
+ .js #ask.on .from-q>.card{--in:.6s;animation-name:ask}
+ .js #ask.on .from-a>.card{--in:2.9s;animation-name:reply}}
+/* 100%/7 is one exchange. The answer dims when the next question arrives. */
+@keyframes ask{0%{opacity:0;transform:translateY(14px)}1.4%,13.5%{opacity:1;transform:none}14.9%,100%{opacity:0;transform:translateY(-14px)}}
+@keyframes reply{0%{opacity:0;transform:translateY(14px)}1.4%,8.8%{opacity:1;transform:none}10.2%,13.5%{opacity:.55;transform:none}14.9%,100%{opacity:0;transform:translateY(-14px)}}
+@media(max-width:820px){.js #ask .talk{grid-column:1}.js #ask .from-q{grid-row:1;align-self:end}.js #ask .from-a{grid-row:2;align-self:start}.js #ask .in{grid-row:3}}
